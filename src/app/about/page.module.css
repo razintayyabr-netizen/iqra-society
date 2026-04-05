@@ -1,0 +1,93 @@
+.aboutPage {
+  min-height: 100vh;
+}
+
+.header {
+  background-color: var(--color-primary);
+  color: var(--color-text-inverse);
+  padding: 6rem 0 4rem;
+  text-align: center;
+}
+
+.header h1 {
+  color: var(--color-text-inverse);
+  font-size: 3rem;
+  margin-bottom: 1rem;
+}
+
+.subtitle {
+  font-size: 1.25rem;
+  opacity: 0.9;
+  font-weight: 500;
+}
+
+.gridContainer {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+}
+
+.textBlock h2 {
+  font-size: 2rem;
+  margin-bottom: 1.5rem;
+}
+
+.textBlock p {
+  font-size: 1.125rem;
+  margin-bottom: 1.5rem;
+  color: var(--color-text-muted);
+}
+
+.imageBlockPlaceholder {
+  background-color: #e0e0e0;
+  border-radius: var(--radius-lg);
+  aspect-ratio: 4/3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-muted);
+  text-align: center;
+  padding: 2rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.imageContent {
+  font-weight: 500;
+}
+
+.missionSection {
+  background-color: #f5f5f5;
+}
+
+.visionMission {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+}
+
+.card {
+  background: white;
+  padding: 3rem;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  border-top: 4px solid var(--color-primary);
+}
+
+.card h3 {
+  font-size: 1.75rem;
+  margin-bottom: 1rem;
+  color: var(--color-primary);
+}
+
+.card p {
+  font-size: 1.125rem;
+  color: var(--color-text-muted);
+}
+
+@media (max-width: 768px) {
+  .gridContainer, .visionMission {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+}

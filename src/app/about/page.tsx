@@ -14,12 +14,15 @@ export default function About() {
       <section className="section">
         <div className={`container ${styles.gridContainer}`}>
           <div className={styles.textBlock}>
-            <h2>The Impact of Genocide on Education</h2>
+            <h2>A Legacy of Persecution: From 1784 to Present</h2>
             <p>
-              The ongoing genocide against the Rohingya people has systematically dismantled our infrastructure, including schools. Countless children have been forced into displacement, both within Myanmar and across borders. Education—a fundamental human right—has been stripped away, leaving an entire generation vulnerable. 
+              The plight of the Rohingya people is not a recent phenomenon. Our history of persecution dates back to 1784, when the independent Kingdom of Arakan was conquered by the Burmese Empire under King Bodawpaya. Thousands of Rohingya were forced to flee their ancestral homes—the first of many devastating displacements. Throughout the centuries, and escalating significantly with the 1982 Citizenship Law, the Rohingya have been systematically stripped of their basic human rights, rendered permanently stateless in the land of their birth.
             </p>
             <p>
-              Schools in camps and conflict zones often lack basic resources, qualified teachers, or official recognition. The erasure of the Rohingya identity extends to the denial of their right to learn, to read, and to hope.
+              One of the most insidious tools of this ongoing genocide has been the deliberate and systematic denial of education. For generations, state-sponsored marginalization has functioned to keep our people impoverished and voiceless. Rohingya children were barred from attending state schools, village learning centers were violently shut down, and Rohingya teachers were dismissed from their posts. 
+            </p>
+            <p>
+              Under extreme discriminatory laws and severe movement restrictions, even if a child managed to complete primary schooling in their village, traveling to a town to attend high school or university was made legally impossible. The ongoing violence has further dismantled any remaining infrastructure, forcing countless children into displacement camps where officially recognized schooling does not exist. The erasure of the Rohingya identity extends directly to the denial of their right to learn, read, and hope.
             </p>
           </div>
           <div className={styles.imageBlockPlaceholder}>

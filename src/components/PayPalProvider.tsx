@@ -8,6 +8,7 @@ export default function PayPalProvider({ children }: { children: ReactNode }) {
     "clientId": process.env.NEXT_PUBLIC_PAYPAL_CLIENT_ID || "test",
     currency: "USD",
     intent: "capture",
+    "enable-funding": "card",
   };
 
   return (

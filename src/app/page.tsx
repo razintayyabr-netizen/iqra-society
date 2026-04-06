@@ -2,6 +2,12 @@ import styles from './page.module.css';
 import Button from '@/components/Button';
 import PayPalButton from '@/components/PayPalButton';
 import { BookOpen, Users, Globe2, Heart } from 'lucide-react';
+import type { Metadata } from 'next';
+
+export const metadata: Metadata = {
+  title: "Iqra Society | Donate to Educate Rohingya Children",
+  description: "Iqra Society is a Rohingya-founded non-profit teaching the Noble Quran and providing education in Myanmar. We welcome Zakat and Sadaqah donations from the USA, Canada, UK, Europe, and the Middle East.",
+};
 
 export default function Home() {
   return (
@@ -13,7 +19,7 @@ export default function Home() {
             <span className={styles.heroBadge}>Founded by Rohingya, for all of Myanmar</span>
             <h1 className="animate-fade-in">Guiding with Faith.<br />Educating for the Future.</h1>
             <p className="animate-fade-in delay-100">
-              We are dedicated to promoting Deen within Myanmar, teaching the Noble Quran to Rohingya children, and shaping a generation of noble character. Through both Islamic and contemporary education, we bring light to communities left behind.
+              We are dedicated to promoting Deen within Myanmar, teaching the Noble Quran to Rohingya children, and shaping a generation of noble character. Through both Islamic and contemporary education, we bring light to communities left behind. We welcome global support and Zakat from the USA, Canada, Europe, UK, and the Middle East.
             </p>
             <div className={`${styles.heroActions} animate-fade-in delay-200`}>
               <PayPalButton buttonText="Donate Now" variant="primary" />

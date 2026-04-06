@@ -4,10 +4,10 @@ import styles from './page.module.css';
 
 export const metadata: Metadata = {
   title: 'Our Story — Rohingya History & The Mission Behind Iqra Society',
-  description: 'Learn about the Rohingya persecution dating back to 1784, the educational crisis, and how Iqra Society responds through Deen and education.',
+  description: 'Learn about the Rohingya educational crisis and how Iqra Society responds through Deen and education. Supported globally by donors in the USA, Canada, Europe, UK, and the Middle East.',
   openGraph: {
     title: 'Our Story — Iqra Society',
-    description: 'Founded by Rohingya. Serving all of Myanmar with faith-based education.',
+    description: 'Founded by Rohingya. Serving all of Myanmar with faith-based education. Welcoming support and Zakat from the US, Canada, EU, and Middle East.',
   },
 };
 

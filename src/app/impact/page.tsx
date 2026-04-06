@@ -42,9 +42,9 @@ export default function Impact() {
               <span className={styles.tag}>Featured Story</span>
               <h2>A Future Reclaimed</h2>
               <p>
-                "When our village was destroyed, I thought I would never hold a book again. Today, I am learning to read, write, and dream."
+                "The seeking of knowledge is obligatory for every Muslim."
               </p>
-              <p className={styles.storyAuthor}>- Ayesha, 12, Rohingya Student</p>
+              <p className={styles.storyAuthor}>- Prophet Muhammad (PBUH)</p>
             </div>
           </div>
         </div>

@@ -79,8 +79,8 @@ export default function DonatePage() {
           </div>
 
           <div className={styles.quoteBlock}>
-            <p>&ldquo;When our village was destroyed, I thought I would never hold a book again. Today, because of your generosity, I am learning to read, write, and dream.&rdquo;</p>
-            <cite>— Ayesha, 12, Rohingya Student</cite>
+            <p>&ldquo;Education is the most powerful weapon which you can use to change the world.&rdquo;</p>
+            <cite>— Nelson Mandela</cite>
           </div>
         </div>
 
@@ -89,8 +89,9 @@ export default function DonatePage() {
           <DonateForm />
           <p className={styles.secureText}>
             🔒 Secure donation processed by PayPal.<br />
-            Visa, Mastercard & all major cards accepted.<br />
-            No PayPal account required.
+            Visa, Mastercard & all major cards accepted. No PayPal account required.<br />
+            🌍 Welcoming support from USA, Canada, UK, Europe, Middle East, and worldwide.<br />
+            💖 100% Zakat and Sadaqah eligible.
           </p>
         </div>
       </div>

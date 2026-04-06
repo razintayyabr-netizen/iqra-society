@@ -131,6 +131,8 @@ const jsonLd = {
     { "@type": "Country", "name": "Malaysia" },
     { "@type": "Country", "name": "Australia" },
   ],
+  knowsAbout: ["Zakat", "Sadaqah", "Sadaqah Jariyah", "Rohingya Education", "Islamic Education", "Quran Education"],
+  fundraisingStatus: "active",
   foundingLocation: "Myanmar",
   nonprofitStatus: "Nonprofit501c3",
   sameAs: [
@@ -140,8 +142,8 @@ const jsonLd = {
   potentialAction: {
     "@type": "DonateAction",
     target: "https://iqrasociety.org/donate",
-    name: "Donate to Iqra Society",
-    description: "Support Rohingya education with a secure donation via PayPal or credit card",
+    name: "Donate to Iqra Society from USA, Canada, Europe, UK, and Middle East",
+    description: "Support Rohingya education with a secure donation via PayPal or credit card. Zakat and Sadaqah Jariyah eligible.",
   },
 };
 

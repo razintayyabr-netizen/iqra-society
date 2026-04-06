@@ -5,10 +5,10 @@ import { BookOpen, Users, GraduationCap, MapPin, Search } from 'lucide-react';
 
 export const metadata: Metadata = {
   title: 'Our Programs — Community Schools, Teacher Training & Emergency Education',
-  description: 'Discover Iqra Society programs: Rohingya community schools, inter-community classrooms, teacher training across Myanmar, and emergency education.',
+  description: 'Discover Iqra Society programs: Rohingya community schools, teacher training, and emergency education. Sponsor our impact from the USA, Canada, Europe, UK, and Middle East.',
   openGraph: {
     title: 'Programs — Iqra Society',
-    description: 'Community schools, teacher training, and emergency education across Myanmar.',
+    description: 'Community schools, teacher training, and emergency education across Myanmar. Sponsor our programs globally from the US, Canada, EU, UK, and Middle East.',
   },
 };
 

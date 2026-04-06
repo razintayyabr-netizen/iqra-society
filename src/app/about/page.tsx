@@ -40,10 +40,10 @@ export default function About() {
           <div className={styles.textBlock}>
             <h2>Why "Iqra"?</h2>
             <p>
-              "Iqra" is an Arabic word meaning <strong>"Read"</strong>. It embodies the first command revealed in the Qur’an, symbolizing the pursuit of knowledge as a divine mandate.
+              "Iqra" is an Arabic word meaning <strong>"Read"</strong>. It embodies the first command revealed in the Noble Qur’an, symbolizing the pursuit of knowledge as a divine mandate.
             </p>
             <p>
-              When the founders of the Society—survivors and witnesses of the atrocity—came together, they chose a name that transcends despair. Iqra represents enlightenment over ignorance, and the fierce belief that education is the ultimate act of resilience.
+              When the founders of the Society came together, they chose a name that transcends despair. Iqra represents our core religious duty: to promote Deen, teach the wisdom of the Quran, and nurture noble character among the youth. We believe that true resilience is built upon a foundation of unshakeable faith and comprehensive education.
             </p>
           </div>
         </div>
@@ -55,13 +55,13 @@ export default function About() {
             <div className={styles.card}>
               <h3>Our Mission</h3>
               <p>
-                To ensure accessible, quality, and safe education for every Rohingya child, while extending educational access to all children across Myanmar, regardless of ethnicity or religion.
+                To promote Deen and teach the Noble Quran to Rohingya children and communities across Myanmar. We aim to provide accessible, high-quality education that blends Islamic studies with worldly knowledge, nurturing individuals of upright and noble character.
               </p>
             </div>
             <div className={styles.card}>
               <h3>Our Vision</h3>
               <p>
-                A Myanmar where no child is denied the right to learn, and where education serves as a bridge to overcome hatred, division, and conflict.
+                A Myanmar illuminated by the light of the Quran, where strong faith and education serve as a bridge to overcome hardship, shaping a generation of noble, empowered believers.
               </p>
             </div>
           </div>

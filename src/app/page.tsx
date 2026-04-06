@@ -11,9 +11,9 @@ export default function Home() {
         <div className={`container ${styles.heroContainer}`}>
           <div className={styles.heroContent}>
             <span className={styles.heroBadge}>Founded by Rohingya, for all of Myanmar</span>
-            <h1 className="animate-fade-in">Educating Rohingya Children.<br />Rebuilding Myanmar's Future.</h1>
+            <h1 className="animate-fade-in">Guiding with Faith.<br />Educating for the Future.</h1>
             <p className="animate-fade-in delay-100">
-              Despite genocide, we believe in education. From Rohingya villages to inter-community classrooms, we bring learning to every child who has been left behind.
+              We are dedicated to promoting Deen within Myanmar, teaching the Noble Quran to Rohingya children, and shaping a generation of noble character. Through both Islamic and contemporary education, we bring light to communities left behind.
             </p>
             <div className={`${styles.heroActions} animate-fade-in delay-200`}>
               <PayPalButton buttonText="Donate Now" variant="primary" />
@@ -45,9 +45,9 @@ export default function Home() {
 
       <section className={`section ${styles.missionSection}`}>
         <div className="container text-center">
-          <h2>Education is a Human Right</h2>
+          <h2>Faith, Education, and Character</h2>
           <p className={styles.missionText}>
-            While our focus stems from the urgent needs of Rohingya children—survivors of genocide and forced displacement—Iqra Society actively works to build bridges. We extend our educational programs to all ethnic communities across Myanmar including Rakhine, Bamar, and Shan. We believe that shared classrooms are the foundation of a peaceful, inclusive future.
+            At the heart of Iqra Society is the vital mission to promote Deen in Myanmar. We actively teach the Noble Quran to Rohingya children, instilling pure Islamic values and noble character traits. Alongside strong religious foundations, we provide modern educational programs, extending our resources to communities across the nation to foster a peaceful, enlightened, and united society.
           </p>
           <Button href="/about" variant="outline">Learn Our Story</Button>
         </div>

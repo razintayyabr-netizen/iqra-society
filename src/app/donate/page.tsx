@@ -1,5 +1,5 @@
 import React from 'react';
-import PayPalButton from '@/components/PayPalButton';
+import DonateForm from '@/components/DonateForm';
 import styles from './page.module.css';
 
 export const metadata = {
@@ -33,10 +33,7 @@ export default function DonatePage() {
             </p>
           </div>
           
-          <div className={styles.paymentBox}>
-            <h3 className={styles.paymentBoxTitle}>Make an Impact Today</h3>
-            <PayPalButton itemName="Donation to Iqra Society" className={styles.paypalWrapper} />
-          </div>
+          <DonateForm />
         </div>
       </div>
     </div>

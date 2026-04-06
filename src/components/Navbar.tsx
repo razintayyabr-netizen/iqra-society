@@ -18,6 +18,7 @@ export default function Navbar() {
           <Link href="/about" className={styles.navLink}>Our Story</Link>
           <Link href="/programs" className={styles.navLink}>Programs</Link>
           <Link href="/impact" className={styles.navLink}>Impact</Link>
+          <Link href="/newsroom" className={styles.navLink}>Newsroom</Link>
           <Link href="/contact" className={styles.navLink}>Contact</Link>
         </nav>
         <div className={styles.actions}>

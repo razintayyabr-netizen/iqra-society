@@ -31,6 +31,7 @@ export default function Footer() {
           <Link href="/about">Our Story</Link>
           <Link href="/programs">Programs</Link>
           <Link href="/impact">Impact & Stories</Link>
+          <Link href="/newsroom">Newsroom</Link>
           <Link href="/contact">Get Involved</Link>
         </div>
 

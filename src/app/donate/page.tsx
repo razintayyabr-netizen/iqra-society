@@ -4,8 +4,12 @@ import styles from './page.module.css';
 import { Heart, BookOpen, GraduationCap, Users, Shield, Star } from 'lucide-react';
 
 export const metadata = {
-  title: 'Donate to Iqra Society | Support Rohingya Education',
-  description: 'Your contribution directly helps educate Rohingya children, teach the Noble Quran, and build a brighter future for communities across Myanmar.',
+  title: 'Donate Now — Support Rohingya Education | Secure PayPal & Card Payment',
+  description: 'Donate securely from USA, Canada, UK, Europe, or Middle East. Your Sadaqah Jariyah provides Quran education and schooling for Rohingya children. Pay via PayPal, Visa, or Mastercard. 100% goes to the ground.',
+  openGraph: {
+    title: 'Donate to Iqra Society — Every Dollar Educates a Rohingya Child',
+    description: 'Secure donation via PayPal or credit card. Accepted worldwide from USA, Canada, UK, Europe, Middle East. Zakat & Sadaqah eligible.',
+  },
 };
 
 export default function DonatePage() {

@@ -21,10 +21,10 @@ export default function PayPalButton({
 }: PayPalButtonProps) {
   
   return (
-    <div className={className} style={{ width: className.includes('donateBtn') || className.includes('button') ? '100%' : 'auto', minWidth: '200px', display: 'flex', flexDirection: 'column', gap: '1rem', alignItems: 'center' }}>
+    <div className={className} style={{ width: '100%', minWidth: '280px', display: 'flex', flexDirection: 'column', gap: '1rem', alignItems: 'center' }}>
       <PayPalButtons
         forceReRender={[amount, currency]}
-        style={{ layout: "vertical", shape: "rect", label: "donate" }}
+        style={{ layout: "vertical", shape: "rect", label: "donate", height: 55, tagline: false }}
         createOrder={(data, actions) => {
           return actions.order.create({
             intent: "CAPTURE",

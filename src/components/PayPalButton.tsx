@@ -1,6 +1,7 @@
+'use client';
+
 import React from 'react';
-import styles from './Button.module.css';
-import { CreditCard } from 'lucide-react';
+import { PayPalButtons } from "@paypal/react-paypal-js";
 
 interface PayPalButtonProps {
   businessEmail?: string;
@@ -9,44 +10,46 @@ interface PayPalButtonProps {
   buttonText?: string;
   variant?: 'primary' | 'secondary' | 'outline';
   className?: string;
+  amount?: string;
 }
 
 export default function PayPalButton({
-  businessEmail = "razintayyab@gmail.com",
   itemName = "Donation to Iqra Society",
   currency = "USD",
-  buttonText = "Donate with PayPal",
-  variant = 'primary',
-  className = ''
+  className = '',
+  amount = "50.00" // Default donation amount
 }: PayPalButtonProps) {
-  const btnClass = `${styles.button} ${styles[variant]} ${className}`;
-
+  
   return (
-    <form 
-      action="https://www.paypal.com/cgi-bin/webscr" 
-      method="post" 
-      target="_blank" 
-      rel="noopener noreferrer" 
-      style={{ display: 'inline-block', width: className.includes('donateBtn') ? '100%' : 'auto' }}
-      className={className.includes('donateBtn') ? className : ''}
-    >
-      <input type="hidden" name="cmd" value="_donations" />
-      <input type="hidden" name="business" value={businessEmail} />
-      <input type="hidden" name="item_name" value={itemName} />
-      <input type="hidden" name="currency_code" value={currency} />
-      <button 
-        type="submit" 
-        className={btnClass}
-        style={{
-          ...(className.includes('donateBtn') ? { width: '100%' } : {}),
-          display: 'flex', flexDirection: 'column', gap: '4px', alignItems: 'center'
+    <div className={className} style={{ width: className.includes('donateBtn') || className.includes('button') ? '100%' : 'auto', minWidth: '200px', display: 'flex', flexDirection: 'column', gap: '1rem', alignItems: 'center' }}>
+      <PayPalButtons
+        style={{ layout: "vertical", shape: "rect", label: "donate" }}
+        createOrder={(data, actions) => {
+          return actions.order.create({
+            intent: "CAPTURE",
+            purchase_units: [
+               {
+                 description: itemName,
+                 amount: {
+                   currency_code: currency,
+                   value: amount,
+                 },
+               },
+            ],
+          });
         }}
-      >
-        <span>{buttonText}</span>
-        <span style={{ fontSize: '0.75rem', fontWeight: 400, opacity: 0.9, display: 'flex', alignItems: 'center', gap: '4px' }}>
-          <CreditCard size={14} /> Cards Accepted
-        </span>
-      </button>
-    </form>
+        onApprove={(data, actions) => {
+          if (!actions.order) return Promise.resolve();
+          return actions.order.capture().then((details) => {
+            const name = details.payer?.name?.given_name || "Generous Donor";
+            alert(`Thank you for your donation, ${name}! Your transaction was completed successfully.`);
+          });
+        }}
+        onError={(err) => {
+          console.error("PayPal Error:", err);
+          alert("There was an error processing your payment. Please try again.");
+        }}
+      />
+    </div>
   );
 }

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import PayPalProvider from "@/components/PayPalProvider";
 
 export const metadata: Metadata = {
   title: "Iqra Society | Educating Rohingya Children & Rebuilding Myanmar's Future",
@@ -17,9 +18,11 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body>
-        <Navbar />
-        <main>{children}</main>
-        <Footer />
+        <PayPalProvider>
+          <Navbar />
+          <main>{children}</main>
+          <Footer />
+        </PayPalProvider>
       </body>
     </html>
   );

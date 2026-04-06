@@ -84,3 +84,32 @@
   color: var(--color-primary);
   margin: 2.5rem 0 1rem;
 }
+
+@media (max-width: 768px) {
+  .articlePage {
+    padding-bottom: 3rem;
+  }
+
+  .articleHeader {
+    padding: 5rem 0 2rem;
+    margin-bottom: 2rem;
+  }
+
+  .title {
+    font-size: 1.75rem;
+  }
+
+  .heroImage {
+    margin-bottom: 2rem;
+    border-radius: var(--radius-md);
+  }
+
+  .articleBody {
+    font-size: 1rem;
+  }
+
+  .articleBody h3 {
+    font-size: 1.375rem;
+    margin: 1.5rem 0 0.75rem;
+  }
+}

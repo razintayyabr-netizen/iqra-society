@@ -1,8 +1,18 @@
 import React from 'react';
+import type { Metadata } from 'next';
 import styles from './page.module.css';
 import Button from '@/components/Button';
 import PayPalButton from '@/components/PayPalButton';
 import { Mail, Phone, MapPin, Shield, Heart } from 'lucide-react';
+
+export const metadata: Metadata = {
+  title: 'Contact & Get Involved — Volunteer, Partner, or Donate',
+  description: 'Reach out to Iqra Society to volunteer, partner, or donate. Secure communication channels available for conflict-area operations.',
+  openGraph: {
+    title: 'Get Involved — Iqra Society',
+    description: 'Reach out to volunteer, partner, or support Rohingya education.',
+  },
+};
 
 export default function Contact() {
   return (

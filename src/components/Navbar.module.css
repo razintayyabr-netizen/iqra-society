@@ -11,7 +11,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: 80px;
+  height: 72px;
 }
 
 .logo {
@@ -20,27 +20,35 @@
   gap: 0.5rem;
   font-family: var(--font-heading);
   font-weight: 700;
-  font-size: 1.5rem;
+  font-size: 1.35rem;
   color: var(--color-primary);
+  z-index: 110;
 }
 
 .logoIcon {
-  width: 28px;
-  height: 28px;
+  width: 26px;
+  height: 26px;
   color: var(--color-accent);
 }
 
+.logoText {
+  white-space: nowrap;
+}
+
+/* ===== Desktop Nav ===== */
 .navLinks {
   display: flex;
-  gap: 2rem;
+  gap: 1.75rem;
   align-items: center;
 }
 
 .navLink {
   font-weight: 500;
+  font-size: 0.9375rem;
   color: var(--color-text-muted);
   transition: color 0.2s ease;
   position: relative;
+  padding: 0.25rem 0;
 }
 
 .navLink:hover {
@@ -53,25 +61,158 @@
   width: 100%;
   transform: scaleX(0);
   height: 2px;
-  bottom: -4px;
+  bottom: -2px;
   left: 0;
   background-color: var(--color-primary);
   transform-origin: bottom right;
   transition: transform 0.25s ease-out;
 }
 
-.navLink:hover::after {
+.navLink:hover::after,
+.navLink.active::after {
   transform: scaleX(1);
   transform-origin: bottom left;
 }
 
-.actions {
-  display: flex;
-  align-items: center;
+.navLink.active {
+  color: var(--color-primary);
+  font-weight: 600;
 }
 
-@media (max-width: 768px) {
+.donateLink {
+  background-color: var(--color-primary);
+  color: white;
+  padding: 0.5rem 1.25rem;
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.donateLink:hover {
+  background-color: var(--color-primary-light);
+  transform: translateY(-1px);
+}
+
+/* ===== Mobile Actions (hamburger + donate) ===== */
+.mobileActions {
+  display: none;
+  align-items: center;
+  gap: 0.75rem;
+  z-index: 110;
+}
+
+.mobileDonate {
+  background-color: var(--color-primary);
+  color: white;
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  font-size: 0.875rem;
+  transition: background-color 0.2s ease;
+}
+
+.mobileDonate:hover {
+  background-color: var(--color-primary-light);
+}
+
+.hamburger {
+  background: none;
+  border: none;
+  color: var(--color-text);
+  cursor: pointer;
+  padding: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-sm);
+  transition: background-color 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.hamburger:hover {
+  background-color: rgba(0,0,0,0.05);
+}
+
+/* ===== Mobile Overlay ===== */
+.mobileMenu {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(255, 255, 255, 0.98);
+  backdrop-filter: blur(12px);
+  z-index: 99;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.mobileMenuOpen {
+  opacity: 1;
+  visibility: visible;
+}
+
+.mobileNav {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.mobileLink {
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--color-text);
+  transition: color 0.2s ease;
+  padding: 0.5rem 1rem;
+}
+
+.mobileLink:hover,
+.mobileLink.active {
+  color: var(--color-primary);
+}
+
+.mobileDonateBtn {
+  margin-top: 1rem;
+  background-color: var(--color-primary);
+  color: white;
+  padding: 0.875rem 2.5rem;
+  border-radius: var(--radius-md);
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  font-weight: 700;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.mobileDonateBtn:hover {
+  background-color: var(--color-primary-light);
+  transform: translateY(-2px);
+}
+
+/* ===== Responsive Breakpoints ===== */
+@media (max-width: 900px) {
   .navLinks {
     display: none;
+  }
+
+  .mobileActions {
+    display: flex;
+  }
+}
+
+@media (max-width: 360px) {
+  .logo {
+    font-size: 1.125rem;
+  }
+
+  .logoIcon {
+    width: 22px;
+    height: 22px;
   }
 }

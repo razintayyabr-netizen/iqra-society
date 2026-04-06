@@ -13,8 +13,8 @@ export default function Footer() {
             <span className={styles.logoText}>Iqra Society</span>
           </Link>
           <p className={styles.tagline}>
-            Educating Rohingya Children.<br />
-            Rebuilding Myanmar's Future.
+            Guiding with Faith.<br />
+            Educating for the Future.
           </p>
           <div className={styles.socials}>
             <a href="https://www.facebook.com/profile.php?id=61585761923472" target="_blank" rel="noopener noreferrer" aria-label="Facebook">

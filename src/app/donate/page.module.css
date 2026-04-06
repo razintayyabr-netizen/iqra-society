@@ -163,3 +163,55 @@
   outline: none;
 }
 
+@media (max-width: 768px) {
+  .donateLayout {
+    padding: 5rem 0.75rem 2rem;
+    align-items: flex-start;
+  }
+
+  .textContent {
+    padding: 2rem 1.5rem;
+  }
+
+  .textContent h1 {
+    font-size: 1.75rem;
+  }
+
+  .description {
+    font-size: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .perks {
+    margin-bottom: 1.5rem;
+  }
+
+  .perk {
+    font-size: 0.9375rem;
+  }
+
+  .paymentBox {
+    padding: 1.5rem;
+  }
+
+  .paymentBoxTitle {
+    font-size: 1.25rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .amountSelector {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.5rem;
+  }
+
+  .amountBtn {
+    font-size: 1rem;
+    padding: 0.625rem 0.25rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .amountSelector {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

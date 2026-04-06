@@ -210,3 +210,43 @@
     width: 100%;
   }
 }
+
+@media (max-width: 768px) {
+  .header {
+    padding: 5rem 0 2.5rem;
+  }
+
+  .storyContent h2 {
+    font-size: 1.75rem;
+  }
+
+  .storyContent p {
+    font-size: 1rem;
+  }
+
+  .videoPlaceholder {
+    min-height: 250px;
+  }
+
+  .galleryGrid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .resourcesText h2 {
+    font-size: 1.75rem;
+  }
+
+  .reportInfo h4 {
+    font-size: 0.9375rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .galleryGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .storyContent {
+    padding: 1.5rem;
+  }
+}

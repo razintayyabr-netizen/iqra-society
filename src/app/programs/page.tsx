@@ -1,6 +1,16 @@
 import React from 'react';
+import type { Metadata } from 'next';
 import styles from './page.module.css';
 import { BookOpen, Users, GraduationCap, MapPin, Search } from 'lucide-react';
+
+export const metadata: Metadata = {
+  title: 'Our Programs — Community Schools, Teacher Training & Emergency Education',
+  description: 'Discover Iqra Society programs: Rohingya community schools, inter-community classrooms, teacher training across Myanmar, and emergency education.',
+  openGraph: {
+    title: 'Programs — Iqra Society',
+    description: 'Community schools, teacher training, and emergency education across Myanmar.',
+  },
+};
 
 export default function Programs() {
   const programs = [

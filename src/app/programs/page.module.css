@@ -150,5 +150,30 @@
 @media (max-width: 768px) {
   .mapContainer {
     grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .header {
+    padding: 5rem 0 2.5rem;
+  }
+
+  .programGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .programCard {
+    padding: 1.5rem;
+  }
+
+  .mapText h2 {
+    font-size: 1.75rem;
+  }
+
+  .mapPlaceholder {
+    min-height: 250px;
+  }
+
+  .locationList div strong {
+    font-size: 1.1rem;
   }
 }

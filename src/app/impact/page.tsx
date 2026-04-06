@@ -1,7 +1,17 @@
 import React from 'react';
+import type { Metadata } from 'next';
 import styles from './page.module.css';
 import { FileText, Download, PlayCircle } from 'lucide-react';
 import Button from '@/components/Button';
+
+export const metadata: Metadata = {
+  title: 'Impact & Stories — Witness the Difference Education Makes',
+  description: 'See the impact of Iqra Society: stories from students, gallery of hope, and downloadable reports on genocide and education.',
+  openGraph: {
+    title: 'Impact & Stories — Iqra Society',
+    description: 'Witness the difference education makes in the face of adversity.',
+  },
+};
 
 export default function Impact() {
   const reports = [

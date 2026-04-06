@@ -90,4 +90,28 @@
     grid-template-columns: 1fr;
     gap: 2rem;
   }
+
+  .header {
+    padding: 5rem 0 2.5rem;
+  }
+
+  .header h1 {
+    font-size: 2.25rem;
+  }
+
+  .textBlock h2 {
+    font-size: 1.5rem;
+  }
+
+  .textBlock p {
+    font-size: 1rem;
+  }
+
+  .card {
+    padding: 2rem;
+  }
+
+  .imageBlockPlaceholder {
+    aspect-ratio: 16/9;
+  }
 }

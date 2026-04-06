@@ -1,11 +1,12 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;500;600;700;800&display=swap');
 
 :root {
-  --color-primary: #1b5e20; /* Deep Green / Islam / Growth */
+  --color-primary: #1b5e20;
   --color-primary-light: #4c8c4a;
-  --color-secondary: #fff;  /* White / Peace */
-  --color-accent: #880e4f;  /* Maroon / Heritage / Resilience */
+  --color-secondary: #fff;
+  --color-accent: #880e4f;
   --color-accent-light: #bc477b;
+  --color-background: #fafafa;
   --color-background-light: #fafafa;
   --color-background-dark: #121212;
   --color-background-card: #ffffff;
@@ -36,12 +37,19 @@
   padding: 0;
 }
 
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
 body {
   font-family: var(--font-body);
   background-color: var(--color-background-light);
   color: var(--color-text);
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
 }
 
 h1, h2, h3, h4, h5, h6 {
@@ -59,6 +67,7 @@ a {
 
 img {
   max-width: 100%;
+  height: auto;
   display: block;
 }
 
@@ -98,3 +107,45 @@ img {
 .delay-100 { animation-delay: 100ms; }
 .delay-200 { animation-delay: 200ms; }
 .delay-300 { animation-delay: 300ms; }
+
+/* ===== Responsive Utilities ===== */
+@media (max-width: 768px) {
+  :root {
+    --spacing-xl: 2.5rem;
+    --spacing-lg: 1.25rem;
+  }
+
+  h1 { font-size: 2rem !important; }
+  h2 { font-size: 1.5rem !important; }
+  h3 { font-size: 1.25rem !important; }
+
+  .container {
+    padding: 0 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  :root {
+    --spacing-xl: 2rem;
+    --spacing-lg: 1rem;
+  }
+
+  h1 { font-size: 1.75rem !important; }
+  h2 { font-size: 1.375rem !important; }
+}
+
+/* Focus visible for accessibility */
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* Tap highlight for mobile */
+button, a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Ensure touch targets are large enough */
+button, a, input, select, textarea {
+  min-height: 44px;
+}

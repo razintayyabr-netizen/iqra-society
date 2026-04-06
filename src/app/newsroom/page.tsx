@@ -1,7 +1,17 @@
 import React from 'react';
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import { blogPosts } from '@/lib/blog-data';
 import styles from './page.module.css';
+
+export const metadata: Metadata = {
+  title: 'Newsroom — Updates, Stories & Insights from Iqra Society',
+  description: 'Read the latest updates, stories of faith, and news from Iqra Society about Rohingya education and community development.',
+  openGraph: {
+    title: 'Newsroom — Iqra Society',
+    description: 'Updates, stories, and insights from Iqra Society.',
+  },
+};
 
 export default function NewsroomPage() {
   return (

@@ -95,3 +95,22 @@
   font-weight: 600;
   color: var(--color-primary);
 }
+
+@media (max-width: 768px) {
+  .header {
+    padding: 5rem 0 2.5rem;
+  }
+
+  .gridContainer {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .cardContent {
+    padding: 1.25rem;
+  }
+
+  .title {
+    font-size: 1.125rem;
+  }
+}

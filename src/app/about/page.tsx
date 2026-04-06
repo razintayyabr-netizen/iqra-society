@@ -1,5 +1,15 @@
 import React from 'react';
+import type { Metadata } from 'next';
 import styles from './page.module.css';
+
+export const metadata: Metadata = {
+  title: 'Our Story — Rohingya History & The Mission Behind Iqra Society',
+  description: 'Learn about the Rohingya persecution dating back to 1784, the educational crisis, and how Iqra Society responds through Deen and education.',
+  openGraph: {
+    title: 'Our Story — Iqra Society',
+    description: 'Founded by Rohingya. Serving all of Myanmar with faith-based education.',
+  },
+};
 
 export default function About() {
   return (

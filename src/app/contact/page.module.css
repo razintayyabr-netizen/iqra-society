@@ -186,3 +186,26 @@
     padding: 2rem;
   }
 }
+
+@media (max-width: 768px) {
+  .header {
+    padding: 5rem 0 2.5rem;
+  }
+
+  .securityNotice {
+    font-size: 0.8125rem;
+  }
+
+  .formWrapper {
+    padding: 1.5rem;
+  }
+
+  .donationCard {
+    padding: 1.5rem;
+  }
+
+  .iconBox {
+    width: 40px;
+    height: 40px;
+  }
+}

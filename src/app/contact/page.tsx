@@ -1,8 +1,8 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import styles from './page.module.css';
-import Button from '@/components/Button';
 import PayPalButton from '@/components/PayPalButton';
+import ContactForm from '@/components/ContactForm';
 import { Mail, Phone, MapPin, Shield, Heart } from 'lucide-react';
 
 export const metadata: Metadata = {
@@ -55,7 +55,7 @@ export default function Contact() {
                 <div className={styles.iconBox}><MapPin /></div>
                 <div>
                   <strong>Primary Focus Regions</strong>
-                  <p>Cox's Bazar, Bangladesh</p>
+                  <p>Cox&apos;s Bazar, Bangladesh</p>
                   <p>Yangon, Myanmar</p>
                 </div>
               </div>
@@ -72,38 +72,7 @@ export default function Contact() {
           </div>
 
           <div className={styles.formSide}>
-            <div className={styles.formWrapper}>
-              <h2>Send a Message</h2>
-              <form className={styles.contactForm}>
-                <div className={styles.formGroup}>
-                  <label htmlFor="name">Full Name</label>
-                  <input type="text" id="name" placeholder="Your Name" required />
-                </div>
-                
-                <div className={styles.formGroup}>
-                  <label htmlFor="email">Email Address</label>
-                  <input type="email" id="email" placeholder="your@email.com" required />
-                </div>
-
-                <div className={styles.formGroup}>
-                  <label htmlFor="subject">Subject</label>
-                  <select id="subject" required>
-                    <option value="" disabled selected>Select an option</option>
-                    <option value="donate">Donation Inquiry</option>
-                    <option value="volunteer">Volunteer</option>
-                    <option value="partner">Partnership</option>
-                    <option value="other">Other</option>
-                  </select>
-                </div>
-
-                <div className={styles.formGroup}>
-                  <label htmlFor="message">Message</label>
-                  <textarea id="message" rows={5} placeholder="How would you like to get involved?" required></textarea>
-                </div>
-
-                <Button type="submit" variant="primary">Send Secure Message</Button>
-              </form>
-            </div>
+            <ContactForm />
           </div>
 
         </div>

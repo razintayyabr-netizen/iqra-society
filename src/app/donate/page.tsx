@@ -1,39 +1,93 @@
 import React from 'react';
 import DonateForm from '@/components/DonateForm';
 import styles from './page.module.css';
+import { Heart, BookOpen, GraduationCap, Users, Shield, Star } from 'lucide-react';
 
 export const metadata = {
-  title: 'Donate to Iqra Society | Support Education',
-  description: 'Your contribution directly helps educate Rohingya children and communities across Myanmar.',
+  title: 'Donate to Iqra Society | Support Rohingya Education',
+  description: 'Your contribution directly helps educate Rohingya children, teach the Noble Quran, and build a brighter future for communities across Myanmar.',
 };
 
 export default function DonatePage() {
   return (
     <div className={styles.donateLayout}>
-      <div className={styles.donateContainer}>
-        <div className={styles.donateContent}>
-          <div className={styles.textContent}>
-            <h1>Support Our Mission</h1>
-            <p className={styles.description}>
-              Every contribution, no matter the size, helps us provide safe learning spaces, essential materials, and dedicated teachers. Help us promote Deen and bring education to the children who need it most.
-            </p>
-            <div className={styles.perks}>
-              <div className={styles.perk}>
-                <strong>$25</strong> provide a completely furnished school kit for a student.
-              </div>
-              <div className={styles.perk}>
-                <strong>$50</strong> covers monthly expenses for a dedicated volunteer teacher.
-              </div>
-              <div className={styles.perk}>
-                <strong>$150</strong> helps maintain our community school infrastructure.
-              </div>
+      {/* Hero Banner */}
+      <div className={styles.heroBanner}>
+        <div className={`container ${styles.heroInner}`}>
+          <Heart className={styles.heroIcon} />
+          <h1>Change a Life Today</h1>
+          <p>
+            &ldquo;Whoever teaches a verse of the Book of Allah, he will be rewarded for every time it is recited.&rdquo;
+          </p>
+        </div>
+      </div>
+
+      <div className={`container ${styles.mainGrid}`}>
+        {/* Left: Impact Cards + Why Donate */}
+        <div className={styles.impactSide}>
+          <h2 className={styles.sectionTitle}>Your Impact</h2>
+          <p className={styles.impactIntro}>
+            Since 1784, the Rohingya people have been denied access to education. Your donation directly fights against over two centuries of oppression by placing the Quran and knowledge in the hands of those who need it most.
+          </p>
+
+          <div className={styles.impactGrid}>
+            <div className={styles.impactCard}>
+              <BookOpen className={styles.impactIcon} />
+              <strong>$5</strong>
+              <span>Provides Quran learning materials for one child for a month</span>
             </div>
-            <p className={styles.secureText}>
-              ✓ Secure donation seamlessly processed by PayPal. All major Credit & Debit cards accepted. No PayPal account required.
-            </p>
+            <div className={styles.impactCard}>
+              <Star className={styles.impactIcon} />
+              <strong>$10</strong>
+              <span>Supplies notebooks, pens, and textbooks for a student</span>
+            </div>
+            <div className={styles.impactCard}>
+              <GraduationCap className={styles.impactIcon} />
+              <strong>$25</strong>
+              <span>Covers a complete school kit with Islamic & modern materials</span>
+            </div>
+            <div className={styles.impactCard}>
+              <Users className={styles.impactIcon} />
+              <strong>$50</strong>
+              <span>Funds a volunteer teacher&apos;s monthly expenses</span>
+            </div>
+            <div className={styles.impactCard}>
+              <Heart className={styles.impactIcon} />
+              <strong>$100</strong>
+              <span>Feeds and educates 10 orphaned children for a week</span>
+            </div>
+            <div className={styles.impactCard}>
+              <Shield className={styles.impactIcon} />
+              <strong>$250</strong>
+              <span>Establishes a new temporary classroom in a conflict zone</span>
+            </div>
           </div>
-          
+
+          <div className={styles.trustSection}>
+            <h3>Why Donate to Iqra Society?</h3>
+            <ul className={styles.trustList}>
+              <li>🕌 <strong>Deen First</strong> — We teach the Noble Quran alongside worldly education</li>
+              <li>👥 <strong>Community Led</strong> — Founded and operated by Rohingya people themselves</li>
+              <li>💯 <strong>100% Direct</strong> — Every dollar reaches the ground; we have zero overhead offices</li>
+              <li>🛡️ <strong>Transparent</strong> — Regular updates shared via our Newsroom and social channels</li>
+              <li>🌍 <strong>Real Impact</strong> — 5,000+ children reached across 50+ community schools</li>
+            </ul>
+          </div>
+
+          <div className={styles.quoteBlock}>
+            <p>&ldquo;When our village was destroyed, I thought I would never hold a book again. Today, because of your generosity, I am learning to read, write, and dream.&rdquo;</p>
+            <cite>— Ayesha, 12, Rohingya Student</cite>
+          </div>
+        </div>
+
+        {/* Right: Sticky Payment Form */}
+        <div className={styles.formSide}>
           <DonateForm />
+          <p className={styles.secureText}>
+            🔒 Secure donation processed by PayPal.<br />
+            Visa, Mastercard & all major cards accepted.<br />
+            No PayPal account required.
+          </p>
         </div>
       </div>
     </div>

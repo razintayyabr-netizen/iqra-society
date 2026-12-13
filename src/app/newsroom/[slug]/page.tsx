@@ -1,47 +1,74 @@
-import React from 'react';
 import Link from 'next/link';
+import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
+import { ArrowLeft, Heart } from 'lucide-react';
 import { blogPosts, getPostBySlug } from '@/lib/blog-data';
-import styles from './page.module.css';
-import { ArrowLeft } from 'lucide-react';
+import JsonLd from '@/components/JsonLd';
+import { SITE } from '@/lib/site';
 
-export async function generateStaticParams() {
-  return blogPosts.map((post) => ({
-    slug: post.slug,
-  }));
+export function generateStaticParams() {
+  return blogPosts.map((post) => ({ slug: post.slug }));
+}
+
+export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
+  const post = getPostBySlug(params.slug);
+  if (!post) return {};
+  return {
+    title: post.title,
+    description: post.excerpt,
+    alternates: { canonical: `/newsroom/${post.slug}` },
+    openGraph: { type: 'article', title: post.title, description: post.excerpt, url: `/newsroom/${post.slug}`, publishedTime: new Date(post.date).toISOString() },
+  };
 }
 
 export default function BlogPostPage({ params }: { params: { slug: string } }) {
   const post = getPostBySlug(params.slug);
-
-  if (!post) {
-    notFound();
-  }
+  if (!post) notFound();
 
   return (
-    <article className={styles.articlePage}>
-      <header className={styles.articleHeader}>
-        <div className="container">
-          <Link href="/newsroom" className={styles.backLink}>
-            <ArrowLeft size={16} /> Back to Newsroom
+    <article>
+      <header className="page-hero">
+        <div className="container" style={{ maxWidth: '52rem' }}>
+          <Link href="/newsroom" className="breadcrumbs" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem' }}>
+            <ArrowLeft size={16} aria-hidden="true" /> Back to Newsroom
           </Link>
-          <div className={styles.meta}>
-            <span className={styles.category}>{post.category}</span>
-            <span className={styles.date}>{post.date}</span>
+          <div className="post-card__meta" style={{ marginBottom: '1rem', color: 'rgba(255,255,255,0.7)' }}>
+            <span className="pill">{post.category}</span>
+            <time dateTime={new Date(post.date).toISOString().slice(0, 10)}>{post.date}</time>
           </div>
-          <h1 className={styles.title}>{post.title}</h1>
+          <h1 style={{ fontSize: 'clamp(2rem, 4.5vw, 3.2rem)' }}>{post.title}</h1>
         </div>
       </header>
 
-      <div className={`container ${styles.contentContainer}`}>
-        <div className={styles.heroImage}>
-           <div className={styles.placeholderBg}></div>
+      <section className="section">
+        <div className="container">
+          <div className="article-body" dangerouslySetInnerHTML={{ __html: post.content }} />
+          <div className="cta-band mt-3" style={{ maxWidth: '52rem', margin: '4rem auto 0' }}>
+            <div>
+              <h2 style={{ fontSize: '1.8rem' }}>Keep the classrooms open.</h2>
+              <p>Support Quran and school education for Rohingya children by PayPal or card.</p>
+            </div>
+            <div className="btn-row">
+              <Link href="/donate" className="btn btn--gold"><Heart size={18} aria-hidden="true" /> Donate</Link>
+            </div>
+          </div>
         </div>
-        <div 
-          className={styles.articleBody} 
-          dangerouslySetInnerHTML={{ __html: post.content }} 
-        />
-      </div>
+      </section>
+
+      <JsonLd
+        data={{
+          '@context': 'https://schema.org',
+          '@type': 'Article',
+          headline: post.title,
+          description: post.excerpt,
+          datePublished: new Date(post.date).toISOString(),
+          url: `${SITE.url}/newsroom/${post.slug}`,
+          mainEntityOfPage: `${SITE.url}/newsroom/${post.slug}`,
+          author: { '@type': 'Organization', name: 'Iqra Society', url: SITE.url },
+          publisher: { '@id': `${SITE.url}/#organization` },
+          articleSection: post.category,
+        }}
+      />
     </article>
   );
 }

@@ -1,7 +1,6 @@
 'use client';
 
 import React, { useState } from 'react';
-import styles from '@/app/contact/page.module.css';
 
 export default function ContactForm() {
   const [formData, setFormData] = useState({
@@ -47,23 +46,23 @@ export default function ContactForm() {
   };
 
   return (
-    <div className={styles.formWrapper}>
-      <h2>Send a Message</h2>
+    <div className="contact-panel">
+      <h2 className="mb-2">Send a message</h2>
 
       {status === 'success' && (
-        <div className={styles.successAlert}>
-          ✅ Your message has been sent successfully! We will get back to you soon, Insha'Allah.
+        <div className="alert alert--ok" role="status">
+          Your message has been sent successfully! We will get back to you soon, Insha'Allah.
         </div>
       )}
 
       {status === 'error' && (
-        <div className={styles.errorAlert}>
-          ❌ {errorMsg}
+        <div className="alert alert--err" role="alert">
+          {errorMsg}
         </div>
       )}
 
-      <form className={styles.contactForm} onSubmit={handleSubmit}>
-        <div className={styles.formGroup}>
+      <form className="form" onSubmit={handleSubmit}>
+        <div className="field">
           <label htmlFor="name">Full Name</label>
           <input
             type="text"
@@ -76,7 +75,7 @@ export default function ContactForm() {
           />
         </div>
 
-        <div className={styles.formGroup}>
+        <div className="field">
           <label htmlFor="email">Email Address</label>
           <input
             type="email"
@@ -89,7 +88,7 @@ export default function ContactForm() {
           />
         </div>
 
-        <div className={styles.formGroup}>
+        <div className="field">
           <label htmlFor="subject">Subject</label>
           <select
             id="subject"
@@ -102,11 +101,13 @@ export default function ContactForm() {
             <option value="donate">Donation Inquiry</option>
             <option value="volunteer">Volunteer</option>
             <option value="partner">Partnership</option>
+            <option value="quran">Quran partnership</option>
+            <option value="refugees">Helping Rohingya refugees</option>
             <option value="other">Other</option>
           </select>
         </div>
 
-        <div className={styles.formGroup}>
+        <div className="field">
           <label htmlFor="message">Message</label>
           <textarea
             id="message"
@@ -121,10 +122,10 @@ export default function ContactForm() {
 
         <button
           type="submit"
-          className={styles.submitBtn}
+          className="btn btn--emerald btn--block"
           disabled={status === 'sending'}
         >
-          {status === 'sending' ? 'Sending...' : 'Send Secure Message'}
+          {status === 'sending' ? 'Sending...' : 'Send message'}
         </button>
       </form>
     </div>

@@ -1,105 +1,103 @@
-import React from 'react';
+import Link from 'next/link';
 import type { Metadata } from 'next';
-import styles from './page.module.css';
-import { BookOpen, Users, GraduationCap, MapPin, Search } from 'lucide-react';
+import { BookOpen, GraduationCap, MapPin, Search, Users } from 'lucide-react';
+import PageHero from '@/components/PageHero';
+import JsonLd from '@/components/JsonLd';
+import { SITE } from '@/lib/site';
 
 export const metadata: Metadata = {
-  title: 'Our Programs — Community Schools, Teacher Training & Emergency Education',
-  description: 'Discover Iqra Society programs: Rohingya community schools, teacher training, and emergency education. Sponsor our impact from the USA, Canada, Europe, UK, and Middle East.',
-  openGraph: {
-    title: 'Programs — Iqra Society',
-    description: 'Community schools, teacher training, and emergency education across Myanmar. Sponsor our programs globally from the US, Canada, EU, UK, and Middle East.',
-  },
+  title: 'Our Programs: Community Schools, Quran Classes, Teacher Training',
+  description:
+    "Iqra Society programs: Rohingya community schools, inter-community classes, teacher training and emergency education in Cox's Bazar, Yangon and Arakan State.",
+  alternates: { canonical: '/programs' },
+  openGraph: { title: 'Programs | Iqra Society', description: 'Community schools, teacher training and emergency education for Rohingya children.', url: '/programs' },
 };
 
-export default function Programs() {
-  const programs = [
-    {
-      title: "Rohingya Community Schools",
-      description: "Establishing safe learning spaces within Rohingya villages and displacement camps, ensuring continuous education despite conflict.",
-      icon: <BookOpen className={styles.icon} />
-    },
-    {
-      title: "Inter-Community Classes",
-      description: "Bringing Rohingya, Rakhine, Bamar, and other children together to foster mutual understanding and break down ethnic barriers.",
-      icon: <Users className={styles.icon} />
-    },
-    {
-      title: "Teacher Training",
-      description: "Recruiting and empowering Rohingya teachers, as well as local educators from all backgrounds, providing them with critical pedagogic skills.",
-      icon: <GraduationCap className={styles.icon} />
-    },
-    {
-      title: "Emergency Education",
-      description: "Deploying mobile learning kits and temporary schools during active conflict and displacement surges to minimize learning gaps.",
-      icon: <Search className={styles.icon} />
-    }
-  ];
+const programs = [
+  { icon: BookOpen, title: 'Rohingya Community Schools', description: 'Establishing safe learning spaces within Rohingya villages and displacement camps, ensuring continuous education despite conflict.' },
+  { icon: Users, title: 'Inter-Community Classes', description: 'Bringing Rohingya, Rakhine, Bamar, and other children together to foster mutual understanding and break down ethnic barriers.' },
+  { icon: GraduationCap, title: 'Teacher Training', description: 'Recruiting and empowering Rohingya teachers, as well as local educators from all backgrounds, providing them with critical pedagogic skills.' },
+  { icon: Search, title: 'Emergency Education', description: 'Deploying mobile learning kits and temporary schools during active conflict and displacement surges to minimize learning gaps.' },
+];
 
+const places = [
+  { name: "Cox's Bazar, Bangladesh", text: "Serving displaced Rohingya children in the world's largest refugee camps." },
+  { name: 'Yangon, Myanmar', text: 'Central operations and urban integration programs.' },
+  { name: 'Arakan State & Beyond', text: 'Supporting inter-community schools in deeply affected villages.' },
+];
+
+export default function Programs() {
   return (
-    <div className={styles.programsPage}>
-      <header className={styles.header}>
-        <div className="container text-center">
-          <h1>What We Do</h1>
-          <p className={styles.subtitle}>Programs designed for impact, resilience, and unity.</p>
-        </div>
-      </header>
+    <>
+      <PageHero
+        eyebrow="Programs"
+        title="What we do"
+        lead="Programs designed for impact, resilience, and unity, built on the teaching of the Noble Quran alongside modern education."
+        crumbs={[{ href: '/programs', label: 'Programs' }]}
+      />
 
       <section className="section">
-        <div className="container">
-          <div className={styles.programGrid}>
-            {programs.map((prog, index) => (
-              <div key={index} className={styles.programCard}>
-                <div className={styles.iconWrapper}>{prog.icon}</div>
-                <h3>{prog.title}</h3>
-                <p>{prog.description}</p>
-              </div>
-            ))}
-          </div>
+        <div className="container grid grid--2">
+          {programs.map(({ icon: Icon, title, description }) => (
+            <article className="card card--hover" key={title}>
+              <div className="card__icon"><Icon size={24} aria-hidden="true" /></div>
+              <h2 style={{ fontSize: '1.5rem', marginBottom: '0.6rem' }}>{title}</h2>
+              <p>{description}</p>
+            </article>
+          ))}
         </div>
       </section>
 
-      <section className={`section ${styles.mapSection}`}>
-        <div className={`container ${styles.mapContainer}`}>
-          <div className={styles.mapText}>
-            <h2>Where We Work</h2>
+      <section className="section section--dark">
+        <div className="container split">
+          <div>
+            <span className="eyebrow">Where we work</span>
+            <h2 className="mb-1">Where We Work</h2>
             <p>
-              Our operations span across Myanmar and neighboring displacement zones, 
-              focusing on the areas of greatest need. Due to security concerns, we maintain 
-              low-profile operations in specific conflict zones to protect our staff and students.
+              Our operations span across Myanmar and neighboring displacement zones, focusing on the areas of greatest need. Due to security concerns, we maintain low-profile operations in specific conflict zones to protect our staff and students.
             </p>
-            <ul className={styles.locationList}>
-              <li>
-                <MapPin className={styles.locationIcon} />
-                <div>
-                  <strong>Cox's Bazar, Bangladesh</strong>
-                  <span>Serving displaced Rohingya children in the world's largest refugee camps.</span>
-                </div>
-              </li>
-              <li>
-                <MapPin className={styles.locationIcon} />
-                <div>
-                  <strong>Yangon, Myanmar</strong>
-                  <span>Central operations and urban integration programs.</span>
-                </div>
-              </li>
-              <li>
-                <MapPin className={styles.locationIcon} />
-                <div>
-                  <strong>Rakhine State & Beyond</strong>
-                  <span>Supporting inter-community schools in deeply affected villages.</span>
-                </div>
-              </li>
-            </ul>
           </div>
-          <div className={styles.mapVisual}>
-            <div className={styles.mapPlaceholder}>
-              <p>Map Visualization</p>
-              <span>(Highlighting Rakhine, Yangon, and Cox's Bazar)</span>
+          <ul className="grid">
+            {places.map((p) => (
+              <li className="card" key={p.name} style={{ display: 'flex', gap: '1rem', alignItems: 'flex-start' }}>
+                <MapPin size={22} style={{ color: 'var(--gold-400)', flex: 'none', marginTop: 4 }} aria-hidden="true" />
+                <div>
+                  <h3 style={{ fontSize: '1.2rem', marginBottom: '0.25rem' }}>{p.name}</h3>
+                  <p>{p.text}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="container">
+          <div className="cta-band">
+            <div>
+              <h2>Sponsor a program.</h2>
+              <p>Fund a classroom, a teacher or Quran classes. Donate by PayPal or card, or contact us to partner.</p>
+            </div>
+            <div className="btn-row">
+              <Link href="/donate" className="btn btn--gold">Donate now</Link>
+              <Link href="/contact" className="btn btn--ghost">Contact us</Link>
             </div>
           </div>
         </div>
       </section>
-    </div>
+
+      <JsonLd
+        data={{
+          '@context': 'https://schema.org',
+          '@type': 'ItemList',
+          name: 'Iqra Society programs',
+          itemListElement: programs.map((p, i) => ({
+            '@type': 'ListItem',
+            position: i + 1,
+            item: { '@type': 'Service', name: p.title, description: p.description, provider: { '@id': `${SITE.url}/#organization` } },
+          })),
+        }}
+      />
+    </>
   );
 }

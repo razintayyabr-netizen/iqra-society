@@ -1,75 +1,93 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import styles from './Navbar.module.css';
-import { BookOpen, Menu, X } from 'lucide-react';
+import { Heart, Mail, Menu, MessageCircle, Phone, X } from 'lucide-react';
+import Brand from './Brand';
+import { NAV, SITE } from '@/lib/site';
 
 export default function Navbar() {
-  const [menuOpen, setMenuOpen] = useState(false);
+  const [open, setOpen] = useState(false);
   const pathname = usePathname();
 
-  // Close menu on route change
+  useEffect(() => setOpen(false), [pathname]);
   useEffect(() => {
-    setMenuOpen(false);
-  }, [pathname]);
-
-  // Prevent body scroll when mobile menu is open
-  useEffect(() => {
-    if (menuOpen) {
-      document.body.style.overflow = 'hidden';
-    } else {
+    document.body.style.overflow = open ? 'hidden' : '';
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false);
+    window.addEventListener('keydown', onKey);
+    return () => {
       document.body.style.overflow = '';
-    }
-    return () => { document.body.style.overflow = ''; };
-  }, [menuOpen]);
+      window.removeEventListener('keydown', onKey);
+    };
+  }, [open]);
+
+  const isActive = (href: string) => (href === '/' ? pathname === '/' : pathname.startsWith(href));
 
   return (
-    <header className={styles.header}>
-      <div className={`container ${styles.navContainer}`}>
-        <Link href="/" className={styles.logo} aria-label="Iqra Society Home">
-          <BookOpen className={styles.logoIcon} />
-          <span className={styles.logoText}>Iqra Society</span>
-        </Link>
-
-        {/* Desktop Nav */}
-        <nav className={styles.navLinks} aria-label="Main navigation">
-          <Link href="/" className={`${styles.navLink} ${pathname === '/' ? styles.active : ''}`}>Home</Link>
-          <Link href="/about" className={`${styles.navLink} ${pathname === '/about' ? styles.active : ''}`}>Our Story</Link>
-          <Link href="/programs" className={`${styles.navLink} ${pathname === '/programs' ? styles.active : ''}`}>Programs</Link>
-          <Link href="/impact" className={`${styles.navLink} ${pathname === '/impact' ? styles.active : ''}`}>Impact</Link>
-          <Link href="/newsroom" className={`${styles.navLink} ${pathname === '/newsroom' ? styles.active : ''}`}>Newsroom</Link>
-          <Link href="/contact" className={`${styles.navLink} ${pathname === '/contact' ? styles.active : ''}`}>Contact</Link>
-          <Link href="/donate" className={styles.donateLink}>Donate</Link>
-        </nav>
-
-        {/* Mobile: Donate + Hamburger */}
-        <div className={styles.mobileActions}>
-          <Link href="/donate" className={styles.mobileDonate}>Donate</Link>
-          <button
-            className={styles.hamburger}
-            onClick={() => setMenuOpen(!menuOpen)}
-            aria-label={menuOpen ? 'Close menu' : 'Open menu'}
-            aria-expanded={menuOpen}
-          >
-            {menuOpen ? <X size={24} /> : <Menu size={24} />}
-          </button>
+    <>
+      <div className="topbar">
+        <div className="container topbar__inner">
+          <div className="topbar__contacts">
+            <a href={`mailto:${SITE.email}`}><Mail size={14} aria-hidden="true" /> {SITE.email}</a>
+            <a href={`tel:${SITE.phone}`} className="topbar__hide-sm"><Phone size={14} aria-hidden="true" /> {SITE.phoneDisplay}</a>
+            <a href={SITE.whatsapp} target="_blank" rel="noopener noreferrer"><MessageCircle size={14} aria-hidden="true" /> WhatsApp</a>
+          </div>
+          <span className="topbar__note">Donate by PayPal or card · Zakat &amp; Sadaqah welcome</span>
         </div>
       </div>
+      <header className="header">
+        <div className="container header__inner">
+          <Brand />
+          <nav className="nav" aria-label="Main">
+            {NAV.map((item) => (
+              <Link key={item.href} href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}>
+                {item.label}
+              </Link>
+            ))}
+          </nav>
+          <div className="header__cta">
+            <Link href="/donate" className="btn btn--gold btn--sm">
+              <Heart size={16} aria-hidden="true" /> Donate
+            </Link>
+            <button
+              type="button"
+              className="menu-btn"
+              onClick={() => setOpen(true)}
+              aria-label="Open menu"
+              aria-expanded={open}
+              aria-controls="mobile-menu"
+            >
+              <Menu size={22} />
+            </button>
+          </div>
+        </div>
+      </header>
 
-      {/* Mobile Overlay Menu */}
-      <div className={`${styles.mobileMenu} ${menuOpen ? styles.mobileMenuOpen : ''}`}>
-        <nav className={styles.mobileNav} aria-label="Mobile navigation">
-          <Link href="/" className={`${styles.mobileLink} ${pathname === '/' ? styles.active : ''}`}>Home</Link>
-          <Link href="/about" className={`${styles.mobileLink} ${pathname === '/about' ? styles.active : ''}`}>Our Story</Link>
-          <Link href="/programs" className={`${styles.mobileLink} ${pathname === '/programs' ? styles.active : ''}`}>Programs</Link>
-          <Link href="/impact" className={`${styles.mobileLink} ${pathname === '/impact' ? styles.active : ''}`}>Impact</Link>
-          <Link href="/newsroom" className={`${styles.mobileLink} ${pathname === '/newsroom' ? styles.active : ''}`}>Newsroom</Link>
-          <Link href="/contact" className={`${styles.mobileLink} ${pathname === '/contact' ? styles.active : ''}`}>Contact</Link>
-          <Link href="/donate" className={styles.mobileDonateBtn}>Donate Now</Link>
+      <div id="mobile-menu" className="mobile-menu" data-open={open} aria-hidden={!open}>
+        <div className="mobile-menu__top">
+          <Brand />
+          <button type="button" className="menu-btn" onClick={() => setOpen(false)} aria-label="Close menu">
+            <X size={22} />
+          </button>
+        </div>
+        <nav aria-label="Mobile">
+          {NAV.map((item) => (
+            <Link key={item.href} href={item.href} aria-current={isActive(item.href) ? 'page' : undefined} tabIndex={open ? 0 : -1}>
+              {item.label}
+            </Link>
+          ))}
+          <Link href="/impact" tabIndex={open ? 0 : -1}>Impact</Link>
         </nav>
+        <div className="mobile-menu__contacts">
+          <Link href="/donate" className="btn btn--gold btn--block" tabIndex={open ? 0 : -1}>
+            <Heart size={18} aria-hidden="true" /> Donate now
+          </Link>
+          <a href={`mailto:${SITE.email}`} tabIndex={open ? 0 : -1}><Mail size={16} /> {SITE.email}</a>
+          <a href={`tel:${SITE.phone}`} tabIndex={open ? 0 : -1}><Phone size={16} /> {SITE.phoneDisplay}</a>
+          <a href={SITE.whatsapp} target="_blank" rel="noopener noreferrer" tabIndex={open ? 0 : -1}><MessageCircle size={16} /> WhatsApp us</a>
+        </div>
       </div>
-    </header>
+    </>
   );
 }

@@ -1,100 +1,144 @@
-import React from 'react';
-import DonateForm from '@/components/DonateForm';
-import styles from './page.module.css';
-import { Heart, BookOpen, GraduationCap, Users, Shield, Star } from 'lucide-react';
+import Link from 'next/link';
+import type { Metadata } from 'next';
+import { BookOpen, GraduationCap, Heart, Shield, Star, Users } from 'lucide-react';
+import DonateWidget from '@/components/DonateWidget';
+import ContactPanel from '@/components/ContactPanel';
+import PageHero from '@/components/PageHero';
+import Faq, { type QA } from '@/components/Faq';
+import { CAUSES, SITE, type CauseId } from '@/lib/site';
 
-export const metadata = {
-  title: 'Donate Now — Support Rohingya Education | Secure PayPal & Card Payment',
-  description: 'Donate securely from USA, Canada, UK, Europe, or Middle East. Your Sadaqah Jariyah provides Quran education and schooling for Rohingya children. Pay via PayPal, Visa, or Mastercard. 100% goes to the ground.',
+export const metadata: Metadata = {
+  title: 'Donate by PayPal or Card: Quran Education & Rohingya Refugees',
+  description:
+    'Donate to Iqra Society securely by PayPal or debit/credit card. Fund Quran education and support Rohingya refugees in Bangladesh and Myanmar. Zakat and Sadaqah welcome.',
+  alternates: { canonical: '/donate' },
   openGraph: {
-    title: 'Donate to Iqra Society — Every Dollar Educates a Rohingya Child',
-    description: 'Secure donation via PayPal or credit card. Accepted worldwide from USA, Canada, UK, Europe, Middle East. Zakat & Sadaqah eligible.',
+    title: 'Donate to Iqra Society',
+    description: 'Fund Quran education and support Rohingya refugees. Secure PayPal and card payments from any country.',
+    url: '/donate',
   },
 };
 
-export default function DonatePage() {
+const impact = [
+  { icon: BookOpen, amt: '$5', text: 'Provides Quran learning materials for one child for a month' },
+  { icon: Star, amt: '$10', text: 'Supplies notebooks, pens, and textbooks for a student' },
+  { icon: GraduationCap, amt: '$25', text: 'Covers a complete school kit with Islamic & modern materials' },
+  { icon: Users, amt: '$50', text: "Funds a volunteer teacher's monthly expenses" },
+  { icon: Heart, amt: '$100', text: 'Feeds and educates 10 orphaned children for a week' },
+  { icon: Shield, amt: '$250', text: 'Establishes a new temporary classroom in a conflict zone' },
+];
+
+const faq: QA[] = [
+  {
+    q: 'How do I donate by card without a PayPal account?',
+    a: 'Choose a cause and amount, then press the "Debit or Credit Card" button under the PayPal button. PayPal processes the card for us, so you do not need a PayPal account and Iqra Society never sees your card number.',
+  },
+  {
+    q: 'Where does my money go?',
+    a: "Your payment goes to Iqra Society's PayPal account, tagged with the cause you chose (Quran education, refugees in Bangladesh, Rohingya in Myanmar, or where most needed). Our team then directs it to that work.",
+  },
+  {
+    q: 'Will I get a receipt?',
+    a: 'Yes. PayPal emails you a receipt as soon as the payment goes through. If you need a letter for a larger gift, email us with your PayPal reference.',
+  },
+  {
+    q: 'Which currency is used?',
+    a: 'Donations are taken in US dollars. If your card is in another currency, PayPal or your bank converts it at their rate.',
+  },
+  {
+    q: 'Can I give Zakat or Sadaqah?',
+    a: 'Yes, Zakat and Sadaqah are welcome. If you want your gift used in a specific way, email us after donating with your PayPal reference and your intention.',
+  },
+  {
+    q: 'Is my donation tax-deductible?',
+    a: 'That depends on the rules in your country. Please email us before giving if you need a tax receipt, and we will tell you honestly what we can provide.',
+  },
+  {
+    q: 'I want to give a large amount, partner, or pay another way. Who do I contact?',
+    a: `Email ${SITE.email} or call/WhatsApp ${SITE.phoneDisplay}. We will talk with you directly about partnerships, Quran projects, larger gifts and other ways to give.`,
+  },
+];
+
+export default function DonatePage({ searchParams }: { searchParams: { cause?: string } }) {
+  const requested = searchParams?.cause as CauseId | undefined;
+  const cause = CAUSES.some((c) => c.id === requested) ? requested : 'general';
+
   return (
-    <div className={styles.donateLayout}>
-      {/* Hero Banner */}
-      <div className={styles.heroBanner}>
-        <div className={`container ${styles.heroInner}`}>
-          <Heart className={styles.heroIcon} />
-          <h1>Change a Life Today</h1>
-          <p>
-            &ldquo;Whoever teaches a verse of the Book of Allah, he will be rewarded for every time it is recited.&rdquo;
-          </p>
-        </div>
-      </div>
+    <>
+      <PageHero
+        eyebrow="Donate"
+        title="Change a child's life today."
+        lead="“Whoever teaches a verse of the Book of Allah, he will be rewarded for every time it is recited.” Give securely by PayPal or card, from anywhere in the world."
+        crumbs={[{ href: '/donate', label: 'Donate' }]}
+      />
 
-      <div className={`container ${styles.mainGrid}`}>
-        {/* Left: Impact Cards + Why Donate */}
-        <div className={styles.impactSide}>
-          <h2 className={styles.sectionTitle}>Your Impact</h2>
-          <p className={styles.impactIntro}>
-            Since 1784, the Rohingya people have been denied access to education. Your donation directly fights against over two centuries of oppression by placing the Quran and knowledge in the hands of those who need it most.
-          </p>
+      <section className="section">
+        <div className="container split split--top">
+          <div>
+            <span className="eyebrow">Your impact</span>
+            <h2 className="mb-1">What your gift can do</h2>
+            <p className="mb-2">
+              Since 1784, the Rohingya people have been denied access to education. Your donation directly fights against over two centuries of oppression by placing the Quran and knowledge in the hands of those who need it most.
+            </p>
+            <div className="impact-list">
+              {impact.map(({ amt, text }) => (
+                <div className="impact-item" key={amt}>
+                  <strong>{amt}</strong>
+                  <span>{text}</span>
+                </div>
+              ))}
+            </div>
 
-          <div className={styles.impactGrid}>
-            <div className={styles.impactCard}>
-              <BookOpen className={styles.impactIcon} />
-              <strong>$5</strong>
-              <span>Provides Quran learning materials for one child for a month</span>
-            </div>
-            <div className={styles.impactCard}>
-              <Star className={styles.impactIcon} />
-              <strong>$10</strong>
-              <span>Supplies notebooks, pens, and textbooks for a student</span>
-            </div>
-            <div className={styles.impactCard}>
-              <GraduationCap className={styles.impactIcon} />
-              <strong>$25</strong>
-              <span>Covers a complete school kit with Islamic & modern materials</span>
-            </div>
-            <div className={styles.impactCard}>
-              <Users className={styles.impactIcon} />
-              <strong>$50</strong>
-              <span>Funds a volunteer teacher&apos;s monthly expenses</span>
-            </div>
-            <div className={styles.impactCard}>
-              <Heart className={styles.impactIcon} />
-              <strong>$100</strong>
-              <span>Feeds and educates 10 orphaned children for a week</span>
-            </div>
-            <div className={styles.impactCard}>
-              <Shield className={styles.impactIcon} />
-              <strong>$250</strong>
-              <span>Establishes a new temporary classroom in a conflict zone</span>
-            </div>
-          </div>
-
-          <div className={styles.trustSection}>
-            <h3>Why Donate to Iqra Society?</h3>
-            <ul className={styles.trustList}>
-              <li>🕌 <strong>Deen First</strong> — We teach the Noble Quran alongside worldly education</li>
-              <li>👥 <strong>Community Led</strong> — Founded and operated by Rohingya people themselves</li>
-              <li>💯 <strong>100% Direct</strong> — Every dollar reaches the ground; we have zero overhead offices</li>
-              <li>🛡️ <strong>Transparent</strong> — Regular updates shared via our Newsroom and social channels</li>
-              <li>🌍 <strong>Real Impact</strong> — 5,000+ children reached across 50+ community schools</li>
+            <h3 className="mt-3 mb-1">Why donate to Iqra Society?</h3>
+            <ul className="checks">
+              <li><Heart size={18} aria-hidden="true" /><span><strong>Deen first</strong>: we teach the Noble Quran alongside worldly education.</span></li>
+              <li><Users size={18} aria-hidden="true" /><span><strong>Community led</strong>: founded and operated by Rohingya people themselves.</span></li>
+              <li><Shield size={18} aria-hidden="true" /><span><strong>Direct</strong>: we have no overhead offices, so your gift reaches the ground.</span></li>
+              <li><BookOpen size={18} aria-hidden="true" /><span><strong>Transparent</strong>: regular updates in our <Link href="/newsroom">newsroom</Link> and on social media.</span></li>
             </ul>
           </div>
-
-          <div className={styles.quoteBlock}>
-            <p>&ldquo;Education is the most powerful weapon which you can use to change the world.&rdquo;</p>
-            <cite>— Nelson Mandela</cite>
+          <div className="sticky">
+            <DonateWidget defaultCause={cause} />
           </div>
         </div>
+      </section>
 
-        {/* Right: Sticky Payment Form */}
-        <div className={styles.formSide}>
-          <DonateForm />
-          <p className={styles.secureText}>
-            🔒 Secure donation processed by PayPal.<br />
-            Visa, Mastercard & all major cards accepted. No PayPal account required.<br />
-            🌍 Welcoming support from USA, Canada, UK, Europe, Middle East, and worldwide.<br />
-            💖 100% Zakat and Sadaqah eligible.
-          </p>
+      <section className="section section--sand" id="how-it-works" aria-labelledby="how">
+        <div className="container">
+          <div className="section-head center">
+            <span className="eyebrow">How payment works</span>
+            <h2 id="how">From your card to a classroom.</h2>
+            <p className="lead">We use PayPal&apos;s secure checkout so you can pay by PayPal balance or any major debit or credit card.</p>
+          </div>
+          <ol className="steps">
+            <li className="step"><h3>Choose</h3><p>Pick a cause and an amount on this page. You can type any amount from $1.</p></li>
+            <li className="step"><h3>Pay</h3><p>Press PayPal to log in, or &ldquo;Debit or Credit Card&rdquo; to pay as a guest. PayPal handles your card, not us.</p></li>
+            <li className="step"><h3>Receipt</h3><p>PayPal emails your receipt and shows a reference number on this page. Keep it in case you need to contact us.</p></li>
+            <li className="step"><h3>Delivered</h3><p>The money reaches Iqra Society&apos;s PayPal account with your chosen cause, and our team puts it to work.</p></li>
+          </ol>
         </div>
-      </div>
-    </div>
+      </section>
+
+      <section className="section" aria-labelledby="faq">
+        <div className="container">
+          <div className="section-head center">
+            <span className="eyebrow">Questions</span>
+            <h2 id="faq">Donation FAQ</h2>
+          </div>
+          <Faq items={faq} />
+        </div>
+      </section>
+
+      <section className="section section--sand">
+        <div className="container split">
+          <div>
+            <span className="eyebrow">Prefer to talk first?</span>
+            <h2 className="mb-1">We are here for donors and partners.</h2>
+            <p className="lead">For Quran partnerships, larger gifts, Zakat questions or other ways to give, contact our team directly.</p>
+          </div>
+          <ContactPanel subject="Donation enquiry" />
+        </div>
+      </section>
+    </>
   );
 }

@@ -1,98 +1,80 @@
-import React from 'react';
+import Link from 'next/link';
 import type { Metadata } from 'next';
-import styles from './page.module.css';
-import { FileText, Download, PlayCircle } from 'lucide-react';
-import Button from '@/components/Button';
+import { FileText, Mail } from 'lucide-react';
+import PageHero from '@/components/PageHero';
+import { mailto } from '@/lib/site';
 
 export const metadata: Metadata = {
-  title: 'Impact & Stories — Witness the Difference Education Makes',
-  description: 'See the impact of Iqra Society: stories from students, gallery of hope, and downloadable reports on genocide and education.',
-  openGraph: {
-    title: 'Impact & Stories — Iqra Society',
-    description: 'Witness the difference education makes in the face of adversity.',
-  },
+  title: 'Impact & Stories: The Difference Education Makes',
+  description: 'See the impact of Iqra Society: stories from our classrooms and reports on education for Rohingya children, available on request.',
+  alternates: { canonical: '/impact' },
+  openGraph: { title: 'Impact & Stories | Iqra Society', description: 'Witness the difference education makes in the face of adversity.', url: '/impact' },
 };
 
+const reports = [
+  { title: '2025 Annual Education Access Report', date: 'Jan 2026' },
+  { title: 'Genocide & Education Brief', date: 'Nov 2025' },
+  { title: 'Multi-Ethnic Curriculum Framework', date: 'Aug 2025' },
+];
+
 export default function Impact() {
-  const reports = [
-    { title: "2025 Annual Education Access Report", date: "Jan 2026", size: "2.4 MB" },
-    { title: "Genocide & Education Brief", date: "Nov 2025", size: "1.1 MB" },
-    { title: "Multi-Ethnic Curriculum Framework", date: "Aug 2025", size: "3.5 MB" }
-  ];
-
   return (
-    <div className={styles.impactPage}>
-      <header className={styles.header}>
-        <div className="container text-center">
-          <h1>Impact & Stories</h1>
-          <p className={styles.subtitle}>Witness the difference education makes in the face of adversity.</p>
-        </div>
-      </header>
+    <>
+      <PageHero
+        eyebrow="Impact"
+        title="Impact & Stories"
+        lead="Witness the difference education makes in the face of adversity."
+        crumbs={[{ href: '/impact', label: 'Impact' }]}
+      />
 
       <section className="section">
         <div className="container">
-          <div className={styles.storyFeatured}>
-            <div className={styles.storyVideo}>
-              <div className={styles.videoPlaceholder}>
-                <PlayCircle className={styles.playIcon} />
-                <p>Play Story</p>
-              </div>
-            </div>
-            <div className={styles.storyContent}>
-              <span className={styles.tag}>Featured Story</span>
-              <h2>A Future Reclaimed</h2>
-              <p>
-                "The seeking of knowledge is obligatory for every Muslim."
-              </p>
-              <p className={styles.storyAuthor}>- Prophet Muhammad (PBUH)</p>
-            </div>
+          <div className="stats" aria-label="Our reach">
+            <div className="stat"><div className="stat__num">5,000+</div><div className="stat__label">Children reached</div></div>
+            <div className="stat"><div className="stat__num">50+</div><div className="stat__label">Community schools</div></div>
+            <div className="stat"><div className="stat__num">6</div><div className="stat__label">Regions served</div></div>
+            <div className="stat"><div className="stat__num">2</div><div className="stat__label">Countries</div></div>
           </div>
         </div>
       </section>
 
-      <section className={`section ${styles.gallerySection}`}>
-        <div className="container">
-          <h2 className="text-center">Moments of Hope</h2>
-          <div className={styles.galleryGrid}>
-            <div className={styles.galleryItem}>
-              <div className={styles.imagePlaceholder}>Classroom Action</div>
-            </div>
-            <div className={styles.galleryItem}>
-              <div className={styles.imagePlaceholder}>Teacher Training</div>
-            </div>
-            <div className={styles.galleryItem}>
-              <div className={styles.imagePlaceholder}>Community Gathering</div>
-            </div>
-          </div>
+      <section className="section section--dark">
+        <div className="container center">
+          <span className="eyebrow">Featured</span>
+          <h2 className="mb-2">A Future Reclaimed</h2>
+          <blockquote className="quote">
+            &ldquo;The seeking of knowledge is obligatory for every Muslim.&rdquo;
+            <cite className="quote-cite">Prophet Muhammad ﷺ</cite>
+          </blockquote>
+          <div className="btn-row mt-3"><Link href="/newsroom" className="btn btn--gold">Read stories from the ground</Link></div>
         </div>
       </section>
 
       <section className="section">
-        <div className={`container ${styles.resourcesContainer}`}>
-          <div className={styles.resourcesText}>
-            <h2>Resources & Reports</h2>
-            <p>
-              Transparency and advocacy go hand-in-hand. Explore our documented findings on the impact of the genocide on education, and our frameworks for inclusive learning.
+        <div className="container split split--top">
+          <div>
+            <span className="eyebrow">Transparency</span>
+            <h2 className="mb-1">Resources &amp; Reports</h2>
+            <p className="lead">
+              Transparency and advocacy go hand-in-hand. Our documented findings on the impact of the genocide on education, and our frameworks for inclusive learning, are shared on request.
             </p>
           </div>
-          <div className={styles.reportsList}>
-            {reports.map((report, index) => (
-              <div key={index} className={styles.reportCard}>
-                <div className={styles.reportInfo}>
-                  <FileText className={styles.reportIcon} />
+          <div className="grid">
+            {reports.map((r) => (
+              <div className="card" key={r.title} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '1rem', flexWrap: 'wrap' }}>
+                <div style={{ display: 'flex', gap: '0.9rem', alignItems: 'center' }}>
+                  <FileText size={26} style={{ color: 'var(--emerald-700)', flex: 'none' }} aria-hidden="true" />
                   <div>
-                    <h4>{report.title}</h4>
-                    <span>{report.date} • PDF • {report.size}</span>
+                    <h3 style={{ fontSize: '1.1rem', marginBottom: 0 }}>{r.title}</h3>
+                    <span className="small muted">{r.date} · PDF</span>
                   </div>
                 </div>
-                <Button variant="outline" className={styles.downloadBtn}>
-                  <Download size={16} /> Download
-                </Button>
+                <a className="btn btn--outline btn--sm" href={mailto(`Request: ${r.title}`)}><Mail size={15} aria-hidden="true" /> Request a copy</a>
               </div>
             ))}
           </div>
         </div>
       </section>
-    </div>
+    </>
   );
 }

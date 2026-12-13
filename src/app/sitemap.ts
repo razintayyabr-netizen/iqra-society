@@ -1,15 +1,22 @@
-import { MetadataRoute } from 'next';
+import type { MetadataRoute } from 'next';
+import { SITE } from '@/lib/site';
+import { blogPosts } from '@/lib/blog-data';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = 'https://iqrasociety.org';
-  
+  const now = new Date();
+  const pages: [string, MetadataRoute.Sitemap[number]['changeFrequency'], number][] = [
+    ['', 'weekly', 1.0],
+    ['/donate', 'monthly', 0.95],
+    ['/rohingya-refugees', 'monthly', 0.9],
+    ['/quran-partnership', 'monthly', 0.9],
+    ['/about', 'monthly', 0.8],
+    ['/programs', 'monthly', 0.8],
+    ['/newsroom', 'weekly', 0.8],
+    ['/impact', 'monthly', 0.7],
+    ['/contact', 'yearly', 0.7],
+  ];
   return [
-    { url: baseUrl, lastModified: new Date(), changeFrequency: 'weekly', priority: 1.0 },
-    { url: `${baseUrl}/about`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.8 },
-    { url: `${baseUrl}/programs`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.8 },
-    { url: `${baseUrl}/impact`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.7 },
-    { url: `${baseUrl}/newsroom`, lastModified: new Date(), changeFrequency: 'weekly', priority: 0.9 },
-    { url: `${baseUrl}/contact`, lastModified: new Date(), changeFrequency: 'yearly', priority: 0.6 },
-    { url: `${baseUrl}/donate`, lastModified: new Date(), changeFrequency: 'yearly', priority: 0.9 },
+    ...pages.map(([path, changeFrequency, priority]) => ({ url: `${SITE.url}${path}`, lastModified: now, changeFrequency, priority })),
+    ...blogPosts.map((p) => ({ url: `${SITE.url}/newsroom/${p.slug}`, lastModified: new Date(p.date), changeFrequency: 'yearly' as const, priority: 0.6 })),
   ];
 }

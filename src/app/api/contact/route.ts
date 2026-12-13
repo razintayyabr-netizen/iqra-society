@@ -28,6 +28,8 @@ export async function POST(request: NextRequest) {
       donate: '💰 Donation Inquiry',
       volunteer: '🤝 Volunteer',
       partner: '🏢 Partnership',
+      quran: '📖 Quran Partnership',
+      refugees: '🤲 Helping Rohingya Refugees',
       other: '📩 Other',
     };
 
@@ -43,7 +45,7 @@ export async function POST(request: NextRequest) {
 ${message}
 
 ━━━━━━━━━━━━━━━━━━━━━
-🌐 _Sent from iqrasociety.org_
+🌐 _Sent from iqrasociety.in_
     `.trim();
 
     // Send to Telegram Bot API

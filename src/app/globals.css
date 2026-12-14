@@ -388,3 +388,11 @@ ul { list-style: none; }
 .fade-up { animation: fadeUp 0.7s ease both; }
 .fade-up.d1 { animation-delay: 0.08s; } .fade-up.d2 { animation-delay: 0.16s; } .fade-up.d3 { animation-delay: 0.24s; }
 @keyframes fadeUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+/* Donate flow helpers */
+#donate-form { scroll-margin-top: calc(var(--header-h) + 1rem); }
+.paypal-loading { text-align: center; color: var(--muted, #5b6b63); font-size: 0.9rem; padding: 0.75rem 0; }
+.donate-help { margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid rgba(5, 35, 26, 0.1); }
+.donate-help p { margin-bottom: 0.6rem; }
+.donate-help .btn-row { gap: 0.5rem; }
+@media (max-width: 959px) { .order-first-sm { order: -1; } }

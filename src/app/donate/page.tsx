@@ -59,7 +59,7 @@ const faq: QA[] = [
   },
 ];
 
-export default function DonatePage({ searchParams }: { searchParams: { cause?: string } }) {
+export default function DonatePage({ searchParams }: { searchParams: { cause?: string; amount?: string } }) {
   const requested = searchParams?.cause as CauseId | undefined;
   const cause = CAUSES.some((c) => c.id === requested) ? requested : 'general';
 
@@ -97,8 +97,8 @@ export default function DonatePage({ searchParams }: { searchParams: { cause?: s
               <li><BookOpen size={18} aria-hidden="true" /><span><strong>Transparent</strong>: regular updates in our <Link href="/newsroom">newsroom</Link> and on social media.</span></li>
             </ul>
           </div>
-          <div className="sticky">
-            <DonateWidget defaultCause={cause} />
+          <div className="sticky order-first-sm">
+            <DonateWidget defaultCause={cause} defaultAmount={searchParams?.amount} title="Donate in a minute" />
           </div>
         </div>
       </section>

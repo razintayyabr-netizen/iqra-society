@@ -1,25 +1,65 @@
 'use client';
 
 import { useMemo, useState } from 'react';
-import { PayPalButtons, PayPalScriptProvider } from '@paypal/react-paypal-js';
-import { CreditCard, Lock, ShieldCheck } from 'lucide-react';
+import { PayPalButtons, PayPalScriptProvider, usePayPalScriptReducer } from '@paypal/react-paypal-js';
+import { CreditCard, Lock, MessageCircle, Mail, Share2, ShieldCheck } from 'lucide-react';
 import { CAUSES, SITE, type CauseId } from '@/lib/site';
 
 const AMOUNTS = ['5', '10', '25', '50', '100', '250'];
 const MIN = 1;
 const MAX = 10000;
 
-type Props = { defaultCause?: CauseId; title?: string; intro?: string; headingLevel?: 'h2' | 'h3' };
+type Props = { defaultCause?: CauseId; defaultAmount?: string; title?: string; intro?: string; headingLevel?: 'h2' | 'h3' };
+
+function SdkStatus() {
+  const [{ isPending, isRejected }] = usePayPalScriptReducer();
+  if (isPending) return <p className="paypal-loading" role="status">Loading secure PayPal and card payment…</p>;
+  if (isRejected)
+    return (
+      <div className="alert alert--err" role="alert">
+        The payment buttons could not load on this device or network. You can still give: message us on{' '}
+        <a href={SITE.whatsapp} target="_blank" rel="noopener noreferrer">WhatsApp</a> or email{' '}
+        <a href={`mailto:${SITE.email}?subject=${encodeURIComponent('I want to donate')}`}>{SITE.email}</a> and we will help you right away.
+      </div>
+    );
+  return null;
+}
+
+function ShareButton() {
+  const [copied, setCopied] = useState(false);
+  const share = async () => {
+    const url = `${SITE.url}/donate`;
+    const data = { title: 'Donate to Iqra Society', text: 'Support Quran education and humanitarian aid in Myanmar and Bangladesh:', url };
+    try {
+      if (typeof navigator.share === 'function') {
+        await navigator.share(data);
+        return;
+      }
+      await navigator.clipboard.writeText(url);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2500);
+    } catch {
+      /* user closed the share sheet */
+    }
+  };
+  return (
+    <button type="button" className="btn btn--outline btn--sm" onClick={share}>
+      <Share2 size={15} aria-hidden="true" /> {copied ? 'Link copied' : 'Share donate link'}
+    </button>
+  );
+}
 
 export default function DonateWidget({
   defaultCause = 'general',
+  defaultAmount,
   title = 'Make your donation',
   intro = 'Choose a cause and an amount. Pay with PayPal or any debit or credit card. No PayPal account needed.',
   headingLevel = 'h2',
 }: Props) {
   const [cause, setCause] = useState<CauseId>(defaultCause);
-  const [preset, setPreset] = useState<string>('50');
-  const [custom, setCustom] = useState('');
+  const startAmount = defaultAmount && Number(defaultAmount) >= MIN && Number(defaultAmount) <= MAX ? String(Number(defaultAmount)) : '50';
+  const [preset, setPreset] = useState<string>(AMOUNTS.includes(startAmount) ? startAmount : 'custom');
+  const [custom, setCustom] = useState(AMOUNTS.includes(startAmount) ? '' : startAmount);
   const [status, setStatus] = useState<{ kind: 'ok' | 'err'; text: string } | null>(null);
 
   const amount = preset === 'custom' ? custom : preset;
@@ -110,6 +150,7 @@ export default function DonateWidget({
       <div className="paypal-slot">
         {valid ? (
           <PayPalScriptProvider options={options}>
+            <SdkStatus />
             <PayPalButtons
               forceReRender={[value, cause]}
               style={{ layout: 'vertical', shape: 'pill', color: 'gold', label: 'donate', height: 50, tagline: false }}
@@ -153,6 +194,15 @@ export default function DonateWidget({
         <span><Lock size={13} /> Secured by PayPal</span>
         <span><CreditCard size={13} /> Visa, Mastercard, Amex</span>
         <span><ShieldCheck size={13} /> We never see your card</span>
+      </div>
+
+      <div className="donate-help">
+        <p className="small">Trouble paying, or want to give another way?</p>
+        <div className="btn-row">
+          <a className="btn btn--outline btn--sm" href={SITE.whatsapp} target="_blank" rel="noopener noreferrer"><MessageCircle size={15} aria-hidden="true" /> WhatsApp</a>
+          <a className="btn btn--outline btn--sm" href={`mailto:${SITE.email}?subject=${encodeURIComponent('I want to donate')}`}><Mail size={15} aria-hidden="true" /> Email</a>
+          <ShareButton />
+        </div>
       </div>
     </div>
   );

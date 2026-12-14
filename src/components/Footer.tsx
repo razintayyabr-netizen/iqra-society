@@ -9,7 +9,7 @@ export default function Footer() {
       <div className="footer__cta">
         <div className="container footer__cta-inner">
           <div>
-            <h2>Every gift keeps a Rohingya child learning.</h2>
+            <h2>Every gift keeps a child learning.</h2>
             <p>
               Give once by PayPal or card, partner with us on Quran education, or write to us. We reply to every message.
             </p>
@@ -25,7 +25,7 @@ export default function Footer() {
         <div>
           <Brand />
           <p className="footer__about">
-            A Rohingya-founded, community-led organisation teaching the Noble Quran and providing education to Rohingya children in Bangladesh and Myanmar.
+            A community-led organisation teaching the Noble Quran and providing education and humanitarian help to communities in need across Myanmar and Bangladesh, including Rohingya.
           </p>
           <div className="socials">
             <a href={SITE.facebook} target="_blank" rel="noopener noreferrer" aria-label="Iqra Society on Facebook"><Facebook size={18} /></a>
@@ -40,7 +40,7 @@ export default function Footer() {
             <Link href="/donate">Donate by PayPal or card</Link>
             <Link href="/donate?cause=quran">Fund Quran education</Link>
             <Link href="/donate?cause=bangladesh">Refugees in Bangladesh</Link>
-            <Link href="/donate?cause=myanmar">Rohingya in Myanmar</Link>
+            <Link href="/donate?cause=myanmar">Communities in Myanmar</Link>
             <Link href="/donate#how-it-works">How donations work</Link>
           </div>
         </div>

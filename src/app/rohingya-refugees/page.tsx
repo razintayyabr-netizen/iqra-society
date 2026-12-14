@@ -31,7 +31,7 @@ const gaps = [
 ];
 
 const faq: QA[] = [
-  { q: 'How can I donate to Rohingya refugees?', a: 'Use the donation form on this page. Choose "Rohingya refugees in Bangladesh" or "Rohingya in Myanmar (Arakan)" and pay by PayPal or any debit or credit card. PayPal emails your receipt straight away.' },
+  { q: 'How can I donate to Rohingya refugees?', a: 'Use the donation form on this page. Choose "Rohingya refugees in Bangladesh" or "Communities in Myanmar" and pay by PayPal or any debit or credit card. PayPal emails your receipt straight away.' },
   { q: 'How do I contact Iqra Society about helping Rohingya refugees?', a: `Email ${SITE.email}, or call or WhatsApp ${SITE.phoneDisplay}. Our website is iqrasociety.in. We reply personally to donors, organisations and volunteers.` },
   { q: 'Where do Rohingya refugees live?', a: "Over one million Rohingya refugees live in the camps of Cox's Bazar, Bangladesh, with around 30,000 more on Bhasan Char island. Inside Myanmar, about 225,000 Rohingya live in confined camps in Arakan State, according to the UN." },
   { q: 'Why does Iqra Society focus on education?', a: 'Rohingya children have been denied schooling for generations. Education, grounded in faith, gives them dignity, skills and hope. It is also one of the first services cut when aid funding falls.' },

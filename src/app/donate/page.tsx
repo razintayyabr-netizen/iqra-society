@@ -8,13 +8,13 @@ import Faq, { type QA } from '@/components/Faq';
 import { CAUSES, SITE, type CauseId } from '@/lib/site';
 
 export const metadata: Metadata = {
-  title: 'Donate by PayPal or Card: Quran Education & Rohingya Refugees',
+  title: 'Donate by PayPal or Card: Quran Education & Humanitarian Aid',
   description:
-    'Donate to Iqra Society securely by PayPal or debit/credit card. Fund Quran education and support Rohingya refugees in Bangladesh and Myanmar. Zakat and Sadaqah welcome.',
+    'Donate to Iqra Society securely by PayPal or debit/credit card. Fund Quran education and humanitarian help for communities in need across Myanmar and Bangladesh, including Rohingya refugees. Zakat and Sadaqah welcome.',
   alternates: { canonical: '/donate' },
   openGraph: {
     title: 'Donate to Iqra Society',
-    description: 'Fund Quran education and support Rohingya refugees. Secure PayPal and card payments from any country.',
+    description: 'Fund Quran education and help communities in need. Secure PayPal and card payments from any country.',
     url: '/donate',
   },
 };
@@ -35,7 +35,7 @@ const faq: QA[] = [
   },
   {
     q: 'Where does my money go?',
-    a: "Your payment goes to Iqra Society's PayPal account, tagged with the cause you chose (Quran education, refugees in Bangladesh, Rohingya in Myanmar, or where most needed). Our team then directs it to that work.",
+    a: "Your payment goes to Iqra Society's PayPal account, tagged with the cause you chose (Quran education, refugees in Bangladesh, communities in Myanmar, or where most needed). Our team then directs it to that work.",
   },
   {
     q: 'Will I get a receipt?',

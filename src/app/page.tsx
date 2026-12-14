@@ -8,11 +8,12 @@ import ContactPanel from '@/components/ContactPanel';
 import NeedsGrid from '@/components/NeedsGrid';
 import { BANGLADESH_NEEDS, MYANMAR_NEEDS } from '@/lib/needs';
 import { blogPosts } from '@/lib/blog-data';
+import { SITE, mailto } from '@/lib/site';
 
 export const metadata: Metadata = {
-  title: { absolute: 'Iqra Society | Donate for Quran Education & Rohingya Refugees' },
+  title: { absolute: 'Iqra Society | Donate for Quran Education & Humanitarian Aid' },
   description:
-    'Fund Quran classes and schooling for Rohingya children in Bangladesh and Myanmar. Donate by PayPal or card in a minute, or partner with Iqra Society on Quran education.',
+    'Fund Quran classes, schooling and humanitarian help for communities in need across Myanmar and Bangladesh, including Rohingya. Donate by PayPal or card in a minute, or partner with Iqra Society.',
   alternates: { canonical: '/' },
 };
 
@@ -30,15 +31,15 @@ export default function Home() {
       <section className="hero">
         <div className="container hero__inner">
           <div>
-            <span className="eyebrow fade-up">Rohingya-founded · Bangladesh &amp; Myanmar</span>
+            <span className="eyebrow fade-up">Quran · Education · Humanitarian aid · Myanmar &amp; Bangladesh</span>
             <p className="hero__ayah fade-up" lang="ar">اقْرَأْ بِاسْمِ رَبِّكَ الَّذِي خَلَقَ</p>
             <p className="hero__ayah-tr fade-up">&ldquo;Read in the name of your Lord who created.&rdquo; Surah Al-&lsquo;Alaq 96:1</p>
             <h1 className="fade-up d1">
               Teach a child to <em>read</em>.<br />Light a whole generation.
             </h1>
             <p className="lead fade-up d2">
-              Iqra Society teaches the Noble Quran and gives Rohingya children an education in the refugee camps of Bangladesh and inside Myanmar,
-              where they have been shut out of school for generations. Your gift keeps a classroom open.
+              Iqra Society teaches the Noble Quran and brings education and humanitarian help to communities in need across Myanmar and Bangladesh, from Rohingya children
+              in the refugee camps to families of every background inside Myanmar. Your gift keeps a classroom open.
             </p>
             <div className="btn-row fade-up d3">
               <Link href="/donate" className="btn btn--gold">Donate now <ArrowRight size={18} aria-hidden="true" /></Link>
@@ -71,13 +72,13 @@ export default function Home() {
         <div className="container">
           <div className="section-head center">
             <span className="eyebrow">Two ways to change a life</span>
-            <h2 id="ways-to-help">Fund the Quran. Stand with Rohingya refugees.</h2>
+            <h2 id="ways-to-help">Fund the Quran. Stand with people in need.</h2>
             <p className="lead">Choose where your support goes. Every route reaches our team directly, and you can always write to us first.</p>
           </div>
           <div className="grid grid--2">
             <article className="cause cause--quran">
               <span className="cause__tag">Quran partnership</span>
-              <h3>Sponsor Quran learning for Rohingya children</h3>
+              <h3>Sponsor Quran learning for children who need it</h3>
               <p>For mosques, madrasas, foundations, businesses and families who want to build something lasting: Sadaqah Jariyah that is recited for years.</p>
               <ul>
                 <li><Check size={18} aria-hidden="true" /> Sponsor a Quran class or a teacher</li>
@@ -107,6 +108,28 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="section section--sand" aria-labelledby="every-community">
+        <div className="container split">
+          <div>
+            <span className="eyebrow">For every community</span>
+            <h2 id="every-community" className="mb-1">Not one people. Every child who needs to read.</h2>
+            <p className="lead">
+              The command to read was given to all of humanity. Iqra Society works with communities across Myanmar and Bangladesh wherever children are cut off from
+              the Quran, from school or from basic help. Rohingya families are one focus, and our classes already bring
+              Rohingya, Rakhine, Bamar and other children together.
+            </p>
+          </div>
+          <div className="card">
+            <h3>Is your community in need?</h3>
+            <p>If you lead a mosque, madrasa, school or community group in Myanmar or Bangladesh and need Quran teachers, learning materials or support, write to us. Donors and partners who want to reach a particular community are welcome too.</p>
+            <div className="btn-row mt-2">
+              <a href={mailto('Help for our community')} className="btn btn--emerald">Email us</a>
+              <a href={SITE.whatsapp} className="btn btn--outline" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section className="section section--dark" aria-labelledby="missing">
         <div className="container">
           <div className="section-head">
@@ -128,7 +151,7 @@ export default function Home() {
             <h2 id="how-it-works">Simple, secure, and sent where you choose.</h2>
           </div>
           <ol className="steps">
-            <li className="step"><h3>Choose a cause</h3><p>Quran education, refugees in Bangladesh, Rohingya in Myanmar, or wherever it is needed most.</p></li>
+            <li className="step"><h3>Choose a cause</h3><p>Quran education, refugees in Bangladesh, communities in Myanmar, or wherever it is needed most.</p></li>
             <li className="step"><h3>Pay securely</h3><p>Use PayPal or any debit or credit card through PayPal&apos;s secure checkout. We never see your card details.</p></li>
             <li className="step"><h3>Get your receipt</h3><p>PayPal emails you a receipt straight away. Your gift is tagged with the cause you picked.</p></li>
             <li className="step"><h3>We put it to work</h3><p>Our team directs your gift to that cause and shares updates in our newsroom and social channels.</p></li>

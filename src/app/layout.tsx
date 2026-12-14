@@ -20,13 +20,18 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: {
-    default: 'Iqra Society | Donate for Quran Education & Rohingya Refugees',
+    default: 'Iqra Society | Donate for Quran Education & Humanitarian Aid',
     template: '%s | Iqra Society',
   },
   description: SITE.description,
   applicationName: 'Iqra Society',
   keywords: [
     'Iqra Society',
+    'Quran education charity',
+    'Islamic education charity',
+    'humanitarian aid donation',
+    'help refugees',
+    'Muslim charity',
     'donate to Rohingya refugees',
     'Rohingya charity',
     'Rohingya education',
@@ -61,12 +66,12 @@ export const metadata: Metadata = {
     locale: 'en_US',
     siteName: 'Iqra Society',
     url: SITE.url,
-    title: 'Iqra Society | Quran education for Rohingya children',
+    title: 'Iqra Society | Quran education and humanitarian aid in Myanmar & Bangladesh',
     description: SITE.description,
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Iqra Society | Quran education for Rohingya children',
+    title: 'Iqra Society | Quran education and humanitarian aid in Myanmar & Bangladesh',
     description: SITE.description,
   },
   formatDetection: { telephone: true, email: true },
@@ -93,7 +98,7 @@ const orgJsonLd = {
         { '@type': 'PostalAddress', addressLocality: "Cox's Bazar", addressCountry: 'BD' },
         { '@type': 'PostalAddress', addressLocality: 'Yangon', addressCountry: 'MM' },
       ],
-      knowsAbout: ['Quran education', 'Islamic education', 'Rohingya refugees', 'Refugee education', 'Zakat', 'Sadaqah Jariyah'],
+      knowsAbout: ['Quran education', 'Islamic education', 'Humanitarian aid', 'Rohingya refugees', 'Refugee education', 'Zakat', 'Sadaqah Jariyah'],
       sameAs: [SITE.facebook, SITE.instagram],
       contactPoint: [
         {
@@ -113,7 +118,7 @@ const orgJsonLd = {
       potentialAction: {
         '@type': 'DonateAction',
         name: 'Donate to Iqra Society',
-        description: 'Give by PayPal or debit/credit card to fund Quran education and support Rohingya refugees.',
+        description: 'Give by PayPal or debit/credit card to fund Quran education and humanitarian help for communities in need.',
         target: { '@type': 'EntryPoint', urlTemplate: `${SITE.url}/donate` },
         recipient: { '@id': `${SITE.url}/#organization` },
       },

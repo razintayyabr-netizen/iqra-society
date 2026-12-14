@@ -29,7 +29,8 @@ export async function POST(request: NextRequest) {
       volunteer: '🤝 Volunteer',
       partner: '🏢 Partnership',
       quran: '📖 Quran Partnership',
-      refugees: '🤲 Helping Rohingya Refugees',
+      refugees: '🤲 Helping Refugees',
+      community: '🌍 Help for a Community',
       other: '📩 Other',
     };
 

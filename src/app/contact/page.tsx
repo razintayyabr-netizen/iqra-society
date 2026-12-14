@@ -7,7 +7,7 @@ import { SITE } from '@/lib/site';
 
 export const metadata: Metadata = {
   title: 'Contact Iqra Society: Donate, Partner or Volunteer',
-  description: `Contact Iqra Society about donations, Quran partnerships, helping Rohingya refugees or volunteering. Email ${SITE.email}, phone/WhatsApp ${SITE.phoneDisplay}.`,
+  description: `Contact Iqra Society about donations, Quran partnerships, help for refugees and communities in need, or volunteering. Email ${SITE.email}, phone/WhatsApp ${SITE.phoneDisplay}.`,
   alternates: { canonical: '/contact' },
   openGraph: { title: 'Contact | Iqra Society', description: 'Reach out to donate, partner, or volunteer.', url: '/contact' },
 };
@@ -18,7 +18,7 @@ export default function Contact() {
       <PageHero
         eyebrow="Contact"
         title="Get involved"
-        lead="Reach out to donate, partner on Quran education, help Rohingya refugees, or volunteer. We reply to every message."
+        lead="Reach out to donate, partner on Quran education, ask for help for your community, support refugees, or volunteer. We reply to every message."
         crumbs={[{ href: '/contact', label: 'Contact' }]}
       />
       <section className="section">

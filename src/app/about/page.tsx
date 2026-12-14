@@ -70,10 +70,19 @@ export default function About() {
 
       <section className="section">
         <div className="container">
+          <div className="card mb-2">
+            <span className="eyebrow">Who we serve</span>
+            <h3>Open to every community</h3>
+            <p>
+              Our story begins with the Rohingya, but the command to read belongs to everyone. We work with communities across
+              Myanmar and Bangladesh, and welcome families, teachers and partners from any background who need Quran education,
+              schooling or humanitarian help.
+            </p>
+          </div>
           <div className="cta-band">
             <div>
               <h2>Be part of the story.</h2>
-              <p>Help a Rohingya child read the Quran and go to school. Give by PayPal or card, or partner with us.</p>
+              <p>Help a child read the Quran and go to school. Give by PayPal or card, or partner with us.</p>
             </div>
             <div className="btn-row">
               <Link href="/donate" className="btn btn--gold"><Heart size={18} aria-hidden="true" /> Donate</Link>

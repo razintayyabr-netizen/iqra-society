@@ -6,7 +6,7 @@ import { mailto } from '@/lib/site';
 
 export const metadata: Metadata = {
   title: 'Impact & Stories: The Difference Education Makes',
-  description: 'See the impact of Iqra Society: stories from our classrooms and reports on education for Rohingya children, available on request.',
+  description: 'See the impact of Iqra Society: stories from our classrooms and reports on education for children in need, available on request.',
   alternates: { canonical: '/impact' },
   openGraph: { title: 'Impact & Stories | Iqra Society', description: 'Witness the difference education makes in the face of adversity.', url: '/impact' },
 };

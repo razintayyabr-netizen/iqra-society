@@ -7,7 +7,7 @@ export default function Brand() {
       <BrandMark />
       <span className="brand__text">
         <span className="brand__name">Iqra Society</span>
-        <span className="brand__sub">Quran · Education · Rohingya</span>
+        <span className="brand__sub">Quran · Education · Humanitarian aid</span>
       </span>
     </Link>
   );

@@ -3,7 +3,7 @@ export const SITE = {
   url: 'https://iqrasociety.in',
   tagline: 'Guiding with Faith. Educating for the Future.',
   description:
-    'Iqra Society is a Rohingya-founded, community-led organisation teaching the Noble Quran and providing education to Rohingya children in Bangladesh and Myanmar. Donate by PayPal or card, or partner with us on Quran education.',
+    'Iqra Society is a community-led organisation teaching the Noble Quran and providing education and humanitarian help to communities in need across Myanmar and Bangladesh, including Rohingya. Donate by PayPal or card, or partner with us on Quran education.',
   email: 'iqrasociety07@gmail.com',
   phone: '+8801869625767',
   phoneDisplay: '+88 01869 625767',
@@ -23,13 +23,13 @@ export const CAUSES: { id: CauseId; label: string; short: string; description: s
     id: 'general',
     label: 'Where it is needed most',
     short: 'Most needed',
-    description: 'Lets our team direct your gift to the most urgent need across our schools and programmes.',
+    description: 'Lets our team direct your gift to the most urgent need, in any community we serve.',
   },
   {
     id: 'quran',
     label: 'Quran education',
     short: 'Quran',
-    description: 'Quran classes, copies of the Mushaf, teacher support and learning spaces for Rohingya children.',
+    description: 'Quran classes, copies of the Mushaf, teacher support and learning spaces for children who need them.',
   },
   {
     id: 'bangladesh',
@@ -39,9 +39,9 @@ export const CAUSES: { id: CauseId; label: string; short: string; description: s
   },
   {
     id: 'myanmar',
-    label: 'Rohingya in Myanmar (Arakan)',
+    label: 'Communities in Myanmar',
     short: 'Myanmar',
-    description: 'Learning and support for Rohingya communities still living inside Myanmar.',
+    description: 'Learning and support for Rohingya and other communities inside Myanmar.',
   },
 ];
 

@@ -102,7 +102,8 @@ export default function ContactForm() {
             <option value="volunteer">Volunteer</option>
             <option value="partner">Partnership</option>
             <option value="quran">Quran partnership</option>
-            <option value="refugees">Helping Rohingya refugees</option>
+            <option value="refugees">Helping refugees</option>
+              <option value="community">Help for my community</option>
             <option value="other">Other</option>
           </select>
         </div>

@@ -9,19 +9,19 @@ import JsonLd from '@/components/JsonLd';
 import { SITE, mailto } from '@/lib/site';
 
 export const metadata: Metadata = {
-  title: 'Quran Partnership: Sponsor Quran Education for Rohingya Children',
+  title: 'Quran Partnership: Sponsor Quran Education for Children in Need',
   description:
-    'Partner with Iqra Society to sponsor Quran classes, teachers, copies of the Mushaf and learning spaces for Rohingya children. Contact us by email, phone or WhatsApp, or donate by PayPal or card.',
+    'Partner with Iqra Society to sponsor Quran classes, teachers, copies of the Mushaf and learning spaces for children in need, including Rohingya children. Contact us by email, phone or WhatsApp, or donate by PayPal or card.',
   alternates: { canonical: '/quran-partnership' },
   openGraph: {
     title: 'Quran Partnership with Iqra Society',
-    description: 'Sponsor Quran learning for Rohingya children: Sadaqah Jariyah that is recited for years.',
+    description: 'Sponsor Quran learning for children in need: Sadaqah Jariyah that is recited for years.',
     url: '/quran-partnership',
   },
 };
 
 const ways = [
-  { icon: BookOpen, title: 'Sponsor a Quran class', text: 'Fund a class of Rohingya children learning to read and recite the Quran with a trained teacher.' },
+  { icon: BookOpen, title: 'Sponsor a Quran class', text: 'Fund a class of children learning to read and recite the Quran with a trained teacher.' },
   { icon: GraduationCap, title: 'Support a Quran teacher', text: 'Help cover a teacher’s monthly expenses so they can keep teaching in the camps and villages.' },
   { icon: BookHeart, title: 'Give copies of the Mushaf', text: 'Provide Qurans, Qaida books and learning materials for children who have none.' },
   { icon: School, title: 'Open a learning space', text: 'Help set up a safe space where children can learn the Quran alongside reading and writing.' },
@@ -43,8 +43,8 @@ export default function QuranPartnershipPage() {
     <>
       <PageHero
         eyebrow="Quran partnership"
-        title="Partner with us to teach the Quran to Rohingya children."
-        lead="For many Rohingya children, a Quran class is the only learning they have. Sponsor a class, a teacher or a learning space, and share in the reward every time a verse is recited."
+        title="Partner with us to teach the Quran to every child who needs it."
+        lead="For many children, including Rohingya children in the camps, a Quran class is the only learning they have. Sponsor a class, a teacher or a learning space, and share in the reward every time a verse is recited."
         crumbs={[{ href: '/quran-partnership', label: 'Quran partnership' }]}
       >
         <div className="btn-row">
@@ -76,7 +76,7 @@ export default function QuranPartnershipPage() {
         <div className="container split">
           <div>
             <span className="eyebrow">Who partners with us</span>
-            <h2 className="mb-1">Anyone who wants the Quran to reach Rohingya children.</h2>
+            <h2 className="mb-1">Anyone who wants the Quran to reach children in need.</h2>
             <ul className="checks mt-2">
               {who.map((w) => (
                 <li key={w}><Check size={18} aria-hidden="true" /> {w}</li>

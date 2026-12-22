@@ -61,7 +61,7 @@ function ShareButton({ cause, value }: { cause: CauseId; value: string }) {
         <button type="button" className="btn btn--outline btn--sm" onClick={share}><Share2 size={15} aria-hidden="true" /> Share</button>
       </div>
       <span className="visually-hidden" role="status">{copied ? 'Donation link copied' : ''}</span>
-      {copyFailed && <a className="donate-share__fallback" href={url}>{url}</a>}
+      <a className="donate-share__fallback" href={url} target="_blank" rel="noopener noreferrer">{copyFailed ? "Open or copy this link manually" : "Open donation link"}</a>
     </div>
   );
 }

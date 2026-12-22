@@ -8,6 +8,8 @@ import { CAUSES, SITE, type CauseId } from '@/lib/site';
 const AMOUNTS = ['5', '10', '25', '50', '100', '250'];
 const MIN = 1;
 const MAX = 10000;
+const PAYPAL_CLIENT_ID = process.env.NEXT_PUBLIC_PAYPAL_CLIENT_ID?.trim() || '';
+const PAYPAL_CONFIGURED = Boolean(PAYPAL_CLIENT_ID && PAYPAL_CLIENT_ID.toLowerCase() !== 'test');
 
 type Props = { defaultCause?: CauseId; defaultAmount?: string; title?: string; intro?: string; headingLevel?: 'h2' | 'h3' };
 
@@ -71,7 +73,7 @@ export default function DonateWidget({
 
   const options = useMemo(
     () => ({
-      clientId: process.env.NEXT_PUBLIC_PAYPAL_CLIENT_ID || 'test',
+      clientId: PAYPAL_CLIENT_ID,
       currency: 'USD',
       intent: 'capture',
       components: 'buttons',
@@ -148,7 +150,9 @@ export default function DonateWidget({
       </div>
 
       <div className="paypal-slot">
-        {valid ? (
+        {!PAYPAL_CONFIGURED ? (
+          <p className="alert alert--err" role="alert">Online donations are temporarily unavailable. Please contact our team using the options below.</p>
+        ) : valid ? (
           <PayPalScriptProvider options={options}>
             <SdkStatus />
             <PayPalButtons
@@ -168,19 +172,41 @@ export default function DonateWidget({
                 })
               }
               onApprove={async (_data, actions) => {
-                if (!actions.order) return;
-                const details = await actions.order.capture();
-                const name = details.payer?.name?.given_name;
-                setStatus({
-                  kind: 'ok',
-                  text: `JazakAllahu khairan${name ? `, ${name}` : ''}! Your $${value} donation for ${causeInfo.label.toLowerCase()} went through. PayPal will email your receipt. Reference: ${details.id}.`,
-                });
+                try {
+                  if (!actions.order) throw new Error('Missing PayPal order');
+                  const details = await actions.order.capture();
+                  const captures = details.purchase_units?.[0]?.payments?.captures;
+                  const capture = captures?.[0];
+                  const completed =
+                    details.status === 'COMPLETED' &&
+                    captures?.length === 1 &&
+                    capture?.status === 'COMPLETED' &&
+                    capture.amount?.currency_code === 'USD' &&
+                    Number(capture.amount?.value) === Number(value);
+                  if (!completed) {
+                    setStatus({
+                      kind: 'err',
+                      text: `PayPal has not confirmed the donation as completed. Please check your PayPal activity or contact ${SITE.email} before trying again. Reference: ${details.id}.`,
+                    });
+                    return;
+                  }
+                  const name = details.payer?.name?.given_name;
+                  setStatus({
+                    kind: 'ok',
+                    text: `JazakAllahu khairan${name ? `, ${name}` : ''}! Your $${value} donation for ${causeInfo.label.toLowerCase()} went through. PayPal will email your receipt. Reference: ${capture?.id || details.id}.`,
+                  });
+                } catch {
+                  setStatus({
+                    kind: 'err',
+                    text: `We could not confirm this donation. Please check your PayPal activity for a charge before trying again, or contact ${SITE.email}.`,
+                  });
+                }
               }}
-              onCancel={() => setStatus({ kind: 'err', text: 'The payment was cancelled. Nothing was charged.' })}
+              onCancel={() => setStatus({ kind: 'err', text: 'The PayPal checkout was cancelled.' })}
               onError={() =>
                 setStatus({
                   kind: 'err',
-                  text: `The payment could not be completed. Please try again, or email ${SITE.email} and we will help you give another way.`,
+                  text: `The payment could not be confirmed. Please check your PayPal activity before trying again, or email ${SITE.email}.`,
                 })
               }
             />

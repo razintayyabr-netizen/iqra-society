@@ -34,6 +34,7 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
           </Link>
           <div className="post-card__meta" style={{ marginBottom: '1rem', color: 'rgba(255,255,255,0.7)' }}>
             <span className="pill">{post.category}</span>
+            {post.region && <span className="article-region">{post.region}</span>}
             <time dateTime={new Date(post.date).toISOString().slice(0, 10)}>{post.date}</time>
           </div>
           <h1 style={{ fontSize: 'clamp(2rem, 4.5vw, 3.2rem)' }}>{post.title}</h1>
@@ -45,11 +46,11 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
           <div className="article-body" dangerouslySetInnerHTML={{ __html: post.content }} />
           <div className="cta-band mt-3" style={{ maxWidth: '52rem', margin: '4rem auto 0' }}>
             <div>
-              <h2 style={{ fontSize: '1.8rem' }}>Keep the classrooms open.</h2>
-              <p>Support Quran and school education for Rohingya children by PayPal or card.</p>
+              <h2 style={{ fontSize: '1.8rem' }}>{post.region ? 'Learn, share and connect.' : 'Keep the classrooms open.'}</h2>
+              <p>{post.region ? 'This article is regional coverage, not a country-specific fundraising appeal. For Iqra Society’s current work in Myanmar and Bangladesh, explore our programmes.' : 'Support Quran and school education for Rohingya children by PayPal or card.'}</p>
             </div>
             <div className="btn-row">
-              <Link href="/donate" className="btn btn--gold"><Heart size={18} aria-hidden="true" /> Donate</Link>
+              {post.region ? <Link href="/programs" className="btn btn--gold">Our programmes</Link> : <Link href="/donate" className="btn btn--gold"><Heart size={18} aria-hidden="true" /> Donate</Link>}
             </div>
           </div>
         </div>

@@ -198,12 +198,12 @@ export default function Home() {
         <div className="container">
           <div className="section-head">
             <span className="eyebrow">Newsroom</span>
-            <h2 id="news">Stories from our classrooms.</h2>
+            <h2 id="news">Education, news &amp; stories.</h2>
           </div>
           <div className="grid grid--3">
-            {blogPosts.map((post) => (
+            {blogPosts.slice(0, 3).map((post) => (
               <Link href={`/newsroom/${post.slug}`} key={post.id} className="post-card">
-                <div className="post-card__art"><span aria-hidden="true">اقرأ</span></div>
+                <div className="post-card__art"><span className={post.region ? "post-card__region" : undefined} aria-hidden="true">{post.region || "اقرأ"}</span></div>
                 <div className="post-card__body">
                   <div className="post-card__meta"><span className="pill">{post.category}</span><span>{post.date}</span></div>
                   <h3>{post.title}</h3>
@@ -213,6 +213,7 @@ export default function Home() {
               </Link>
             ))}
           </div>
+          <div className="btn-row mt-3"><Link href="/newsroom" className="btn btn--outline">View all newsroom articles <ArrowRight size={16} aria-hidden="true" /></Link></div>
         </div>
       </section>
 

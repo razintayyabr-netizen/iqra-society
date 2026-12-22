@@ -55,6 +55,89 @@ export const CAUSES: { id: CauseId; label: string; short: string; description: s
   },
 ];
 
+export const DONATION_IMPACT: { amount: string; text: string }[] = [
+  { amount: '5', text: 'Provides Quran learning materials for one child for a month' },
+  { amount: '10', text: 'Supplies notebooks, pens, and textbooks for a student' },
+  { amount: '25', text: 'Covers a complete school kit with Islamic & modern materials' },
+  { amount: '50', text: "Funds a volunteer teacher's monthly expenses" },
+  { amount: '100', text: 'Feeds and educates 10 orphaned children for a week' },
+  { amount: '250', text: 'Establishes a new temporary classroom in a conflict zone' },
+];
+
+export type DonorCountryGuide = {
+  id: string;
+  country: string;
+  currency: string;
+  note: string;
+  nativeLabel?: string;
+  lang?: string;
+  dir?: 'rtl' | 'ltr';
+  nativeNote?: string;
+};
+
+export const GLOBAL_DONOR_COUNTRIES: DonorCountryGuide[] = [
+  {
+    id: 'india',
+    country: 'India',
+    currency: 'INR → USD',
+    note: 'Donors in India can give online in USD if their PayPal account or bank enables international online card payments. If checkout is declined, message us on WhatsApp or email before trying again.',
+    nativeLabel: 'भारत से दान',
+    lang: 'hi',
+    dir: 'ltr',
+    nativeNote: 'PayPal या अंतरराष्ट्रीय कार्ड (USD) से ऑनलाइन दान करें, या सहायता के लिए WhatsApp/ईमेल करें।',
+  },
+  {
+    id: 'pakistan',
+    country: 'Pakistan',
+    currency: 'PKR → USD',
+    note: 'Donors in Pakistan can use an eligible international debit or credit card where PayPal guest card checkout is supported, or contact our team on WhatsApp or email for guidance.',
+    nativeLabel: 'پاکستان سے عطیہ',
+    lang: 'ur',
+    dir: 'rtl',
+    nativeNote: 'بین الاقوامی ڈیبٹ یا کریڈٹ کارڈ (USD) سے عطیہ دیں یا مدد کے لیے واٹس ایپ / ای میل کریں۔',
+  },
+  {
+    id: 'bangladesh',
+    country: 'Bangladesh',
+    currency: 'BDT → USD',
+    note: "Iqra Society actively supports Rohingya refugee education in Cox's Bazar, Bangladesh. Donors can give online in USD using an eligible international card or reach our team directly by phone, WhatsApp, or email.",
+    nativeLabel: 'বাংলাদেশ থেকে দান',
+    lang: 'bn',
+    dir: 'ltr',
+    nativeNote: 'আন্তর্জাতিক কার্ড (USD) দিয়ে অনলাইনে দান করুন অথবা সরাসরি ফোন, WhatsApp বা ইমেইলে যোগাযোগ করুন।',
+  },
+  {
+    id: 'nepal',
+    country: 'Nepal',
+    currency: 'NPR → USD',
+    note: 'Donors in Nepal with an eligible USD-enabled international card or PayPal account can donate online. If your local card does not support cross-border USD payments, contact us directly.',
+    nativeLabel: 'नेपालबाट दान',
+    lang: 'ne',
+    dir: 'ltr',
+    nativeNote: 'USD चल्ने अन्तर्राष्ट्रिय कार्ड वा PayPal बाट दान गर्नुहोस्, वा सहायताको लागि WhatsApp/इमेल गर्नुहोस्।',
+  },
+  {
+    id: 'afghanistan',
+    country: 'Afghanistan',
+    currency: 'AFN → USD',
+    note: 'Because international PayPal and card availability is limited inside Afghanistan, donors inside the country or Afghan families abroad with international cards or PayPal are encouraged to email or WhatsApp us if online checkout is unavailable.',
+    nativeLabel: 'مرسته له افغانستان څخه / کمک از افغانستان',
+    lang: 'ps',
+    dir: 'rtl',
+    nativeNote: 'که PayPal یا نړیوال کارت کار نه کوي، مهرباني وکړئ د WhatsApp یا ایمیل له لارې له موږ سره اړیکه ونیسئ.',
+  },
+  {
+    id: 'worldwide',
+    country: 'Worldwide & Diaspora',
+    currency: 'GBP, EUR, CAD, AED, SAR, MYR, IDR, AUD → USD',
+    note: 'Supporters across the UK, USA, Canada, Europe, Gulf countries, Malaysia, Indonesia, Australia, and beyond can donate directly with PayPal or major Visa, Mastercard, and American Express cards. Your bank or PayPal converts automatically to USD.',
+    nativeLabel: 'تبرع من أي مكان في العالم',
+    lang: 'ar',
+    dir: 'rtl',
+    nativeNote: 'ساهم في تعليم القرآن الكريم ومساعدة الأسر المحتاجة عبر PayPal أو البطاقة البنكية من أي دولة.',
+  },
+];
+
 export const NAV = [
   { href: '/', label: 'Home' },
   { href: '/about', label: 'Our Story' },

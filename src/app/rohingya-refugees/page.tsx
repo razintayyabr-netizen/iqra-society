@@ -15,10 +15,18 @@ export const metadata: Metadata = {
   description:
     "What Rohingya refugees are missing in the Cox's Bazar camps and inside Arakan State, Myanmar, using the latest UN figures, and how to donate or contact Iqra Society to help.",
   alternates: { canonical: '/rohingya-refugees' },
-  openGraph: { images: [{ url: '/opengraph-image.jpg', width: 1200, height: 630, alt: 'Iqra Society official logo' }],
+  openGraph: {
+    images: [{ url: '/opengraph-image.jpg', width: 1200, height: 630, alt: 'Iqra Society official logo' }],
+    type: 'article',
     title: 'What Rohingya refugees need now',
     description: "Education, food, income and safety are all in short supply for Rohingya in Bangladesh and Myanmar. See the facts and help.",
     url: '/rohingya-refugees',
+  },
+  twitter: {
+    images: ['/opengraph-image.jpg'],
+    card: 'summary_large_image',
+    title: 'Help Rohingya Refugees in Bangladesh & Myanmar | Iqra Society',
+    description: "Sourced UN figures on what Rohingya families need now, and how to donate from anywhere in the world.",
   },
 };
 
@@ -149,7 +157,10 @@ export default function RohingyaRefugeesPage() {
           '@context': 'https://schema.org',
           '@type': 'Article',
           headline: 'What Rohingya refugees are missing, and how you can help',
+          image: `${SITE.url}/opengraph-image.jpg`,
+          dateModified: '2026-12-01',
           url: `${SITE.url}/rohingya-refugees`,
+          mainEntityOfPage: `${SITE.url}/rohingya-refugees`,
           author: { '@id': `${SITE.url}/#organization` },
           publisher: { '@id': `${SITE.url}/#organization` },
           about: ['Rohingya refugees', "Cox's Bazar", 'Arakan State', 'Refugee education'],

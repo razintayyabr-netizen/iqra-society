@@ -13,8 +13,23 @@ import { SITE, mailto } from '@/lib/site';
 export const metadata: Metadata = {
   title: { absolute: 'Iqra Society | Donate for Quran Education & Humanitarian Aid' },
   description:
-    'Fund Quran classes, schooling and humanitarian help for communities in need across Myanmar and Bangladesh, including Rohingya. Donate by PayPal or card in a minute, or partner with Iqra Society.',
+    'Fund Quran classes, schooling and humanitarian help for communities in need across Myanmar and Bangladesh, including Rohingya. Donate worldwide by PayPal or card — including from India, Pakistan, Bangladesh, Nepal, and Afghanistan — or partner with Iqra Society.',
   alternates: { canonical: '/' },
+  openGraph: {
+    images: [{ url: '/opengraph-image.jpg', width: 1200, height: 630, alt: 'Iqra Society official logo' }],
+    type: 'website',
+    url: '/',
+    title: 'Iqra Society | Donate for Quran Education & Humanitarian Aid',
+    description:
+      'Fund Quran classes, schooling and humanitarian help in Myanmar and Bangladesh. Donate worldwide by PayPal or card, or partner with Iqra Society.',
+  },
+  twitter: {
+    images: ['/opengraph-image.jpg'],
+    card: 'summary_large_image',
+    title: 'Iqra Society | Donate for Quran Education & Humanitarian Aid',
+    description:
+      'Fund Quran classes, schooling and humanitarian help in Myanmar and Bangladesh. Donate worldwide by PayPal or card.',
+  },
 };
 
 const programs = [
@@ -156,7 +171,11 @@ export default function Home() {
             <li className="step"><h3>Get your receipt</h3><p>PayPal emails you a receipt straight away. Your gift is tagged with the cause you picked.</p></li>
             <li className="step"><h3>We put it to work</h3><p>Our team directs your gift to that cause and shares updates in our newsroom and social channels.</p></li>
           </ol>
-          <p className="center mt-2"><Link href="/donate#how-it-works">Read more about how donations work</Link></p>
+          <p className="center mt-2">
+            <Link href="/donate#how-it-works">Read more about how donations work</Link>
+            {' · '}
+            <Link href="/donate-worldwide">Give from India, Pakistan, Bangladesh, Nepal, Afghanistan &amp; worldwide</Link>
+          </p>
         </div>
       </section>
 

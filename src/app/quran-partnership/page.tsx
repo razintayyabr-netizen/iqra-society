@@ -13,10 +13,18 @@ export const metadata: Metadata = {
   description:
     'Partner with Iqra Society to sponsor Quran classes, teachers, copies of the Mushaf and learning spaces for children in need, including Rohingya children. Contact us by email, phone or WhatsApp, or donate by PayPal or card.',
   alternates: { canonical: '/quran-partnership' },
-  openGraph: { images: [{ url: '/opengraph-image.jpg', width: 1200, height: 630, alt: 'Iqra Society official logo' }],
+  openGraph: {
+    images: [{ url: '/opengraph-image.jpg', width: 1200, height: 630, alt: 'Iqra Society official logo' }],
+    type: 'website',
     title: 'Quran Partnership with Iqra Society',
     description: 'Sponsor Quran learning for children in need: Sadaqah Jariyah that is recited for years.',
     url: '/quran-partnership',
+  },
+  twitter: {
+    images: ['/opengraph-image.jpg'],
+    card: 'summary_large_image',
+    title: 'Quran Partnership | Iqra Society',
+    description: 'Sponsor Quran classes, teachers, and Mushaf copies for children in need.',
   },
 };
 

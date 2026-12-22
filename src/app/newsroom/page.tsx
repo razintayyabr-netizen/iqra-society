@@ -2,13 +2,27 @@ import Link from 'next/link';
 import type { Metadata } from 'next';
 import { ArrowRight } from 'lucide-react';
 import PageHero from '@/components/PageHero';
+import JsonLd from '@/components/JsonLd';
 import { blogPosts, type BlogPost } from '@/lib/blog-data';
+import { SITE } from '@/lib/site';
 
 export const metadata: Metadata = {
-  title: 'Newsroom: Education, Humanitarian Stories & Asia | Iqra Society',
-  description: 'Read Iqra Society updates, stories of faith, and sourced regional reports about education and displaced communities across Asia.',
+  title: 'Newsroom: Education, Humanitarian Stories & Asia',
+  description: 'Read Iqra Society updates, stories of faith, and sourced regional reports about education and displaced communities across Afghanistan, Pakistan, India, Bangladesh, Nepal, Malaysia, and Indonesia.',
   alternates: { canonical: '/newsroom' },
-  openGraph: { images: [{ url: '/opengraph-image.jpg', width: 1200, height: 630, alt: 'Iqra Society official logo' }], title: 'Newsroom | Iqra Society', description: 'Community stories and sourced regional education coverage.', url: '/newsroom' },
+  openGraph: {
+    images: [{ url: '/opengraph-image.jpg', width: 1200, height: 630, alt: 'Iqra Society official logo' }],
+    type: 'website',
+    title: 'Newsroom | Iqra Society',
+    description: 'Community stories and sourced regional education coverage across South and Southeast Asia.',
+    url: '/newsroom',
+  },
+  twitter: {
+    images: ['/opengraph-image.jpg'],
+    card: 'summary_large_image',
+    title: 'Newsroom | Iqra Society',
+    description: 'Community stories and sourced regional education coverage across Asia.',
+  },
 };
 
 function NewsCard({ post }: { post: BlogPost }) {
@@ -61,6 +75,24 @@ export default function NewsroomPage() {
           </div>
         </div>
       </section>
+      <JsonLd
+        data={{
+          '@context': 'https://schema.org',
+          '@type': 'CollectionPage',
+          name: 'Iqra Society Newsroom',
+          url: `${SITE.url}/newsroom`,
+          isPartOf: { '@id': `${SITE.url}/#website` },
+          mainEntity: {
+            '@type': 'ItemList',
+            itemListElement: blogPosts.map((post, i) => ({
+              '@type': 'ListItem',
+              position: i + 1,
+              url: `${SITE.url}/newsroom/${post.slug}`,
+              name: post.title,
+            })),
+          },
+        }}
+      />
     </>
   );
 }

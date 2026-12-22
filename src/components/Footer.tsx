@@ -41,6 +41,7 @@ export default function Footer() {
             <Link href="/donate/quran">Fund Quran education</Link>
             <Link href="/donate/bangladesh">Refugees in Bangladesh</Link>
             <Link href="/donate/myanmar">Communities in Myanmar</Link>
+            <Link href="/donate-worldwide">Give from any country</Link>
             <Link href="/donate#how-it-works">How donations work</Link>
           </div>
         </div>

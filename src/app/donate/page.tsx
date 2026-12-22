@@ -1,31 +1,38 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
-import { BookOpen, GraduationCap, Heart, Shield, Star, Users, Lock, CheckCircle, CreditCard } from 'lucide-react';
+import { BookOpen, GraduationCap, Heart, Shield, Star, Users, Lock, CheckCircle, CreditCard, Globe2 } from 'lucide-react';
 import DonateWidget from '@/components/DonateWidget';
 import ContactPanel from '@/components/ContactPanel';
 import Faq, { type QA } from '@/components/Faq';
-import { CAUSES, SITE, donationPath, type CauseId } from '@/lib/site';
+import JsonLd from '@/components/JsonLd';
+import { CAUSES, DONATION_IMPACT, SITE, donationPath, type CauseId } from '@/lib/site';
 
 export const metadata: Metadata = {
   title: 'Donate by PayPal or Card: Quran Education & Humanitarian Aid',
   description:
-    'Donate to Iqra Society securely by PayPal or debit/credit card. Fund Quran education and humanitarian help for communities in need across Myanmar and Bangladesh, including Rohingya refugees. Zakat and Sadaqah welcome.',
+    'Donate to Iqra Society securely worldwide by PayPal or debit/credit card. Fund Quran education and humanitarian help in Myanmar and Bangladesh, including Rohingya refugees. Donors welcome from India, Pakistan, Bangladesh, Nepal, Afghanistan, and globally. Zakat and Sadaqah welcome.',
   alternates: { canonical: '/donate' },
-  openGraph: { images: [{ url: '/opengraph-image.jpg', width: 1200, height: 630, alt: 'Iqra Society official logo' }],
+  openGraph: {
+    images: [{ url: '/opengraph-image.jpg', width: 1200, height: 630, alt: 'Iqra Society official logo' }],
+    type: 'website',
     title: 'Donate to Iqra Society',
-    description: 'Fund Quran education and help communities in need. Donate with PayPal or eligible debit and credit cards.',
+    description: 'Fund Quran education and help communities in need worldwide with PayPal or eligible debit and credit cards.',
     url: '/donate',
+  },
+  twitter: {
+    images: ['/opengraph-image.jpg'],
+    card: 'summary_large_image',
+    title: 'Donate to Iqra Society | Worldwide Quran & Humanitarian Aid',
+    description: 'Give by PayPal or eligible debit/credit card in USD. Zakat & Sadaqah welcome.',
   },
 };
 
-const impact = [
-  { icon: BookOpen, amt: '$5', text: 'Provides Quran learning materials for one child for a month' },
-  { icon: Star, amt: '$10', text: 'Supplies notebooks, pens, and textbooks for a student' },
-  { icon: GraduationCap, amt: '$25', text: 'Covers a complete school kit with Islamic & modern materials' },
-  { icon: Users, amt: '$50', text: "Funds a volunteer teacher's monthly expenses" },
-  { icon: Heart, amt: '$100', text: 'Feeds and educates 10 orphaned children for a week' },
-  { icon: Shield, amt: '$250', text: 'Establishes a new temporary classroom in a conflict zone' },
-];
+const IMPACT_ICONS = [BookOpen, Star, GraduationCap, Users, Heart, Shield];
+const impact = DONATION_IMPACT.map((item, idx) => ({
+  icon: IMPACT_ICONS[idx] || Heart,
+  amt: `$${item.amount}`,
+  text: item.text,
+}));
 
 const faq: QA[] = [
   {
@@ -33,8 +40,20 @@ const faq: QA[] = [
     a: 'Choose a cause and amount. If PayPal offers the Debit or Credit Card option in your country, use it to pay with an eligible Visa, Mastercard or other supported card. PayPal handles the card details, and guest checkout may be available without a PayPal account.',
   },
   {
+    q: 'Can I donate from India, Pakistan, Bangladesh, Nepal, or Afghanistan?',
+    a: `Yes, supporters from around the world — including India, Pakistan, Bangladesh, Nepal, and Afghanistan — can donate online in USD where PayPal or international debit/credit card checkout is enabled. If PayPal or cross-border card payment is unavailable in your country, email ${SITE.email} or message us on WhatsApp (${SITE.phoneDisplay}) for direct help. See our worldwide guide at ${SITE.url}/donate-worldwide.`,
+  },
+  {
+    q: 'Can I donate from the UK, USA, Canada, Europe, Gulf, Malaysia, Indonesia, or Australia?',
+    a: 'Yes. Online donations are charged in US dollars (USD), and PayPal or your bank converts GBP, EUR, CAD, AED, SAR, MYR, IDR, AUD, and other currencies automatically at their rate.',
+  },
+  {
     q: 'Where does my money go?',
-    a: "The PayPal checkout records the cause you chose with your donation. For questions about who administers funds, contact our team before giving.",
+    a: "The PayPal checkout records the cause you chose with your donation. Iqra Society's active programs are in Bangladesh (Cox's Bazar refugee camps) and Myanmar (Yangon and Arakan State). For questions about who administers funds, contact our team before giving.",
+  },
+  {
+    q: 'Does Iqra Society run programs in India, Pakistan, Nepal, or Afghanistan?',
+    a: "No. Our active community schools and Quran education programs operate in Bangladesh and Myanmar. We welcome donors worldwide, and our newsroom publishes sourced UN/UNICEF/UNESCO educational awareness briefings across Asia.",
   },
   {
     q: 'Will I get a receipt?',
@@ -80,6 +99,11 @@ export default function DonatePage({ searchParams }: { searchParams: { cause?: s
               <span><Lock size={18} aria-hidden="true" /> PayPal checkout</span>
               <span><CreditCard size={18} aria-hidden="true" /> Eligible card payments</span>
             </div>
+            <p style={{ marginTop: '1rem', fontSize: '0.95rem' }}>
+              <Link href="/donate-worldwide" style={{ color: 'var(--gold-400)', display: 'inline-flex', alignItems: 'center', gap: '0.4rem' }}>
+                <Globe2 size={16} aria-hidden="true" /> Donating from India, Pakistan, Bangladesh, Nepal, Afghanistan, or abroad? Read our worldwide guide →
+              </Link>
+            </p>
           </div>
           <div className="donation-hero__checkout">
             <DonateWidget defaultCause={cause} defaultAmount={searchParams?.amount} title="Make a donation" />
@@ -117,7 +141,7 @@ export default function DonatePage({ searchParams }: { searchParams: { cause?: s
           <div className="section-head center">
             <span className="eyebrow">How payment works</span>
             <h2 id="how">From your card to a classroom.</h2>
-            <p className="lead">PayPal handles checkout and offers payment methods based on the donor's location and eligibility.</p>
+            <p className="lead">PayPal handles checkout and offers payment methods based on the donor&apos;s location and eligibility.</p>
           </div>
           <ol className="steps">
             <li className="step"><h3>Choose</h3><p>Pick a cause and an amount on this page. You can type any amount from $1.</p></li>
@@ -148,6 +172,39 @@ export default function DonatePage({ searchParams }: { searchParams: { cause?: s
           <ContactPanel subject="Donation enquiry" />
         </div>
       </section>
+
+      <JsonLd
+        data={{
+          '@context': 'https://schema.org',
+          '@graph': [
+            {
+              '@type': 'BreadcrumbList',
+              itemListElement: [
+                { '@type': 'ListItem', position: 1, name: 'Home', item: SITE.url },
+                { '@type': 'ListItem', position: 2, name: 'Donate', item: `${SITE.url}/donate` },
+              ],
+            },
+            {
+              '@type': 'DonateAction',
+              name: 'Donate to Iqra Society',
+              description: 'Give worldwide in USD by PayPal or eligible debit/credit card to fund Quran education and humanitarian help in Myanmar and Bangladesh.',
+              target: `${SITE.url}/donate`,
+              recipient: { '@id': `${SITE.url}/#organization` },
+            },
+            {
+              '@type': 'ItemList',
+              name: 'Iqra Society donation causes',
+              itemListElement: CAUSES.map((c, i) => ({
+                '@type': 'ListItem',
+                position: i + 1,
+                name: c.label,
+                description: c.description,
+                url: `${SITE.url}${donationPath(c.id)}`,
+              })),
+            },
+          ],
+        }}
+      />
     </>
   );
 }

@@ -3,9 +3,12 @@ import { SITE } from '@/lib/site';
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
+    id: '/',
     name: SITE.name,
     short_name: 'Iqra Society',
     description: SITE.description,
+    lang: 'en',
+    categories: ['nonprofit', 'education', 'charity'],
     start_url: '/',
     display: 'standalone',
     background_color: '#fbf8f1',

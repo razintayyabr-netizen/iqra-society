@@ -17,7 +17,20 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
     title: post.title,
     description: post.excerpt,
     alternates: { canonical: `/newsroom/${post.slug}` },
-    openGraph: { images: [{ url: '/opengraph-image.jpg', width: 1200, height: 630, alt: 'Iqra Society official logo' }], type: 'article', title: post.title, description: post.excerpt, url: `/newsroom/${post.slug}`, publishedTime: new Date(post.date).toISOString() },
+    openGraph: {
+      images: [{ url: '/opengraph-image.jpg', width: 1200, height: 630, alt: 'Iqra Society official logo' }],
+      type: 'article',
+      title: post.title,
+      description: post.excerpt,
+      url: `/newsroom/${post.slug}`,
+      publishedTime: new Date(post.date).toISOString(),
+    },
+    twitter: {
+      images: ['/opengraph-image.jpg'],
+      card: 'summary_large_image',
+      title: post.title,
+      description: post.excerpt,
+    },
   };
 }
 
@@ -59,15 +72,29 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
       <JsonLd
         data={{
           '@context': 'https://schema.org',
-          '@type': 'Article',
-          headline: post.title,
-          description: post.excerpt,
-          datePublished: new Date(post.date).toISOString(),
-          url: `${SITE.url}/newsroom/${post.slug}`,
-          mainEntityOfPage: `${SITE.url}/newsroom/${post.slug}`,
-          author: { '@type': 'Organization', name: 'Iqra Society', url: SITE.url },
-          publisher: { '@id': `${SITE.url}/#organization` },
-          articleSection: post.category,
+          '@graph': [
+            {
+              '@type': 'BreadcrumbList',
+              itemListElement: [
+                { '@type': 'ListItem', position: 1, name: 'Home', item: SITE.url },
+                { '@type': 'ListItem', position: 2, name: 'Newsroom', item: `${SITE.url}/newsroom` },
+                { '@type': 'ListItem', position: 3, name: post.title, item: `${SITE.url}/newsroom/${post.slug}` },
+              ],
+            },
+            {
+              '@type': 'Article',
+              headline: post.title,
+              description: post.excerpt,
+              image: `${SITE.url}/opengraph-image.jpg`,
+              datePublished: new Date(post.date).toISOString(),
+              url: `${SITE.url}/newsroom/${post.slug}`,
+              mainEntityOfPage: `${SITE.url}/newsroom/${post.slug}`,
+              author: { '@type': 'Organization', name: 'Iqra Society', url: SITE.url },
+              publisher: { '@id': `${SITE.url}/#organization` },
+              articleSection: post.category,
+              ...(post.region ? { about: { '@type': 'Place', name: post.region } } : {}),
+            },
+          ],
         }}
       />
     </article>

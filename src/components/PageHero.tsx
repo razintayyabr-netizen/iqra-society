@@ -1,5 +1,7 @@
 import Link from 'next/link';
 import type { ReactNode } from 'react';
+import JsonLd from './JsonLd';
+import { SITE } from '@/lib/site';
 
 type Props = { eyebrow?: string; title: ReactNode; lead?: ReactNode; crumbs?: { href: string; label: string }[]; children?: ReactNode };
 
@@ -23,6 +25,23 @@ export default function PageHero({ eyebrow, title, lead, crumbs, children }: Pro
         {lead && <p className="lead fade-up d1">{lead}</p>}
         {children}
       </div>
+      {crumbs && crumbs.length > 0 && (
+        <JsonLd
+          data={{
+            '@context': 'https://schema.org',
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: 'Home', item: SITE.url },
+              ...crumbs.map((c, i) => ({
+                '@type': 'ListItem',
+                position: i + 2,
+                name: c.label,
+                item: `${SITE.url}${c.href}`,
+              })),
+            ],
+          }}
+        />
+      )}
     </section>
   );
 }

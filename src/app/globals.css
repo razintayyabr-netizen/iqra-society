@@ -505,3 +505,12 @@ ul { list-style: none; }
   .header .brand__mark { width:46px; }
   .header .brand__wordmark { width:90px; }
 }
+
+/* Worldwide donor guide */
+.country-card { display: flex; flex-direction: column; gap: .65rem; }
+.country-card__top { display: flex; justify-content: space-between; align-items: baseline; gap: .75rem; flex-wrap: wrap; }
+.country-card__native { margin-top: auto; padding-top: .75rem; border-top: 1px solid var(--line); font-size: .92rem; color: var(--emerald-900); line-height: 1.6; }
+.country-card__native strong { display: block; color: var(--emerald-800); margin-bottom: .15rem; }
+.country-card__native[dir="rtl"] { font-family: var(--font-arabic); font-size: 1.02rem; }
+.donate-worldwide-note { margin-top: 1.25rem; padding: .9rem 1.1rem; border-left: 3px solid var(--gold-500); background: rgba(201, 162, 39, 0.08); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; font-size: .95rem; color: var(--ink-soft); }
+

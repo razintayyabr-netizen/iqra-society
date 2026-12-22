@@ -7,6 +7,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const pages: [string, MetadataRoute.Sitemap[number]['changeFrequency'], number][] = [
     ['', 'weekly', 1.0],
     ['/donate', 'monthly', 0.95],
+    ['/donate-worldwide', 'monthly', 0.92],
     ['/rohingya-refugees', 'monthly', 0.9],
     ['/quran-partnership', 'monthly', 0.9],
     ['/about', 'monthly', 0.8],

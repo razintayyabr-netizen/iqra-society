@@ -1,8 +1,8 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useId, useMemo, useState } from 'react';
 import { PayPalButtons, PayPalScriptProvider, usePayPalScriptReducer } from '@paypal/react-paypal-js';
-import { CreditCard, Lock, MessageCircle, Mail, Share2, ShieldCheck } from 'lucide-react';
+import { CreditCard, Lock, MessageCircle, Mail, Share2, ShieldCheck, Heart, Check, Copy } from 'lucide-react';
 import { CAUSES, SITE, type CauseId } from '@/lib/site';
 
 const AMOUNTS = ['5', '10', '25', '50', '100', '250'];
@@ -27,27 +27,42 @@ function SdkStatus() {
   return null;
 }
 
-function ShareButton() {
+function ShareButton({ cause, value }: { cause: CauseId; value: string }) {
   const [copied, setCopied] = useState(false);
-  const share = async () => {
-    const url = `${SITE.url}/donate`;
-    const data = { title: 'Donate to Iqra Society', text: 'Support Quran education and humanitarian aid in Myanmar and Bangladesh:', url };
+  const [copyFailed, setCopyFailed] = useState(false);
+  const url = `${SITE.url}/donate?cause=${encodeURIComponent(cause)}${value ? `&amount=${encodeURIComponent(value)}` : ''}#donate-form`;
+  const copy = async () => {
     try {
-      if (typeof navigator.share === 'function') {
-        await navigator.share(data);
-        return;
-      }
       await navigator.clipboard.writeText(url);
       setCopied(true);
+      setCopyFailed(false);
       setTimeout(() => setCopied(false), 2500);
     } catch {
-      /* user closed the share sheet */
+      setCopyFailed(true);
+    }
+  };
+  const share = async () => {
+    try {
+      if (typeof navigator.share === 'function') {
+        await navigator.share({ title: 'Donate to Iqra Society', text: 'Support Quran education and humanitarian aid in Myanmar and Bangladesh.', url });
+      } else {
+        await copy();
+      }
+    } catch {
+      /* Closing the native share sheet is not an error. */
     }
   };
   return (
-    <button type="button" className="btn btn--outline btn--sm" onClick={share}>
-      <Share2 size={15} aria-hidden="true" /> {copied ? 'Link copied' : 'Share donate link'}
-    </button>
+    <div className="donate-share">
+      <div className="donate-share__heading"><Share2 size={17} aria-hidden="true" /><strong>Share this donation</strong></div>
+      <p className="small">Send a link with your selected cause and amount. Friends can change either before paying.</p>
+      <div className="btn-row">
+        <button type="button" className="btn btn--outline btn--sm" onClick={copy}><Copy size={15} aria-hidden="true" /> {copied ? 'Copied!' : 'Copy link'}</button>
+        <button type="button" className="btn btn--outline btn--sm" onClick={share}><Share2 size={15} aria-hidden="true" /> Share</button>
+      </div>
+      <span className="visually-hidden" role="status">{copied ? 'Donation link copied' : ''}</span>
+      {copyFailed && <a className="donate-share__fallback" href={url}>{url}</a>}
+    </div>
   );
 }
 
@@ -55,9 +70,11 @@ export default function DonateWidget({
   defaultCause = 'general',
   defaultAmount,
   title = 'Make your donation',
-  intro = 'Choose a cause and an amount. Pay with PayPal or any debit or credit card. No PayPal account needed.',
+  intro = 'Choose the cause and amount that feel right for you.',
   headingLevel = 'h2',
 }: Props) {
+  const widgetId = useId();
+  const [processing, setProcessing] = useState(false);
   const [cause, setCause] = useState<CauseId>(defaultCause);
   const startAmount = defaultAmount && Number(defaultAmount) >= MIN && Number(defaultAmount) <= MAX ? String(Number(defaultAmount)) : '50';
   const [preset, setPreset] = useState<string>(AMOUNTS.includes(startAmount) ? startAmount : 'custom');
@@ -66,7 +83,7 @@ export default function DonateWidget({
 
   const amount = preset === 'custom' ? custom : preset;
   const num = Number(amount);
-  const valid = Number.isFinite(num) && num >= MIN && num <= MAX;
+  const valid = /^\d+(?:\.\d{1,2})?$/.test(amount) && Number.isFinite(num) && num >= MIN && num <= MAX;
   const value = valid ? num.toFixed(2) : '';
   const causeInfo = CAUSES.find((c) => c.id === cause)!;
   const Heading = headingLevel;
@@ -84,8 +101,11 @@ export default function DonateWidget({
 
   return (
     <div className="donate-box" id="donate-form">
-      <Heading>{title}</Heading>
-      <p>{intro}</p>
+      <div className="donate-card__header">
+        <div className="donate-card__symbol"><Heart size={22} aria-hidden="true" /></div>
+        <div><span className="donate-card__kicker">One-time gift · USD</span><Heading>{title}</Heading></div>
+      </div>
+      <p className="donate-card__intro">{intro}</p>
 
       {status && (
         <div className={`alert ${status.kind === 'ok' ? 'alert--ok' : 'alert--err'}`} role="status" aria-live="polite">
@@ -93,41 +113,41 @@ export default function DonateWidget({
         </div>
       )}
 
-      <fieldset>
+      <fieldset disabled={processing || status?.kind === 'ok'}>
         <legend>1. Choose a cause</legend>
         <div className="chips">
           {CAUSES.map((c) => (
             <div className="chip" key={c.id}>
               <input
                 type="radio"
-                id={`cause-${c.id}`}
-                name="cause"
+                id={`${widgetId}-cause-${c.id}`}
+                name={`${widgetId}-cause`}
                 value={c.id}
                 checked={cause === c.id}
-                onChange={() => setCause(c.id)}
+                onChange={() => { setCause(c.id); setStatus(null); }}
               />
-              <label htmlFor={`cause-${c.id}`}>{c.label}</label>
+              <label htmlFor={`${widgetId}-cause-${c.id}`}>{c.short === "Most needed" ? "Where most needed" : c.label}</label>
             </div>
           ))}
         </div>
         <p className="cause-note">{causeInfo.description}</p>
       </fieldset>
 
-      <fieldset>
+      <fieldset disabled={processing || status?.kind === 'ok'}>
         <legend>2. Choose an amount (USD)</legend>
         <div className="chips chips--amounts">
           {AMOUNTS.map((a) => (
             <div className="chip" key={a}>
-              <input type="radio" id={`amt-${a}`} name="amount" value={a} checked={preset === a} onChange={() => setPreset(a)} />
-              <label htmlFor={`amt-${a}`}>${a}</label>
+              <input type="radio" id={`${widgetId}-amt-${a}`} name={`${widgetId}-amount`} value={a} checked={preset === a} onChange={() => { setPreset(a); setStatus(null); }} />
+              <label htmlFor={`${widgetId}-amt-${a}`}>${a}</label>
             </div>
           ))}
         </div>
         <div className="amount-input">
           <span aria-hidden="true">$</span>
-          <label htmlFor="amt-custom" className="visually-hidden">Other amount in US dollars</label>
+          <label htmlFor={`${widgetId}-amt-custom`} className="visually-hidden">Other amount in US dollars</label>
           <input
-            id="amt-custom"
+            id={`${widgetId}-amt-custom`}
             inputMode="decimal"
             placeholder="Other amount"
             value={custom}
@@ -135,28 +155,39 @@ export default function DonateWidget({
             onChange={(e) => {
               setPreset('custom');
               setCustom(e.target.value.replace(/[^0-9.]/g, ''));
+              setStatus(null);
             }}
           />
         </div>
       </fieldset>
 
-      <div className="donate-summary">
+      <div className="donate-summary" aria-live="polite">
         <span>
           {causeInfo.short}
           <br />
-          <span className="small muted">One-time donation</span>
+          <span className="small muted">Your selected gift</span>
         </span>
-        <strong>{valid ? `$${num.toLocaleString('en-US', { maximumFractionDigits: 2 })}` : '—'}</strong>
+        <strong>{valid ? `$${num.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}` : '—'}</strong>
       </div>
 
+      <div className="donate-methods" aria-label="Payment methods">
+        <div className="donate-methods__title"><Lock size={15} aria-hidden="true" /><strong>Secure payment with PayPal</strong></div>
+        <div className="donate-methods__logos" aria-label="PayPal, Visa, Mastercard, American Express">
+          <span className="pay-logo pay-logo--paypal">PayPal</span><span className="pay-logo pay-logo--visa">VISA</span><span className="pay-logo pay-logo--mc">Mastercard</span><span className="pay-logo pay-logo--amex">AMEX</span>
+        </div>
+        <p className="small">Use your PayPal account or an eligible debit or credit card. Guest card checkout is offered where PayPal supports it.</p>
+      </div>
       <div className="paypal-slot">
-        {!PAYPAL_CONFIGURED ? (
+        {status?.kind === 'ok' ? (
+          <button type="button" className="btn btn--outline btn--block" onClick={() => setStatus(null)}><Check size={18} aria-hidden="true" /> Make another gift</button>
+        ) : !PAYPAL_CONFIGURED ? (
           <p className="alert alert--err" role="alert">Online donations are temporarily unavailable. Please contact our team using the options below.</p>
         ) : valid ? (
           <PayPalScriptProvider options={options}>
             <SdkStatus />
             <PayPalButtons
               forceReRender={[value, cause]}
+              disabled={processing}
               style={{ layout: 'vertical', shape: 'pill', color: 'gold', label: 'donate', height: 50, tagline: false }}
               createOrder={(_data, actions) =>
                 actions.order.create({
@@ -172,6 +203,7 @@ export default function DonateWidget({
                 })
               }
               onApprove={async (_data, actions) => {
+                setProcessing(true);
                 try {
                   if (!actions.order) throw new Error('Missing PayPal order');
                   const details = await actions.order.capture();
@@ -200,6 +232,8 @@ export default function DonateWidget({
                     kind: 'err',
                     text: `We could not confirm this donation. Please check your PayPal activity for a charge before trying again, or contact ${SITE.email}.`,
                   });
+                } finally {
+                  setProcessing(false);
                 }
               }}
               onCancel={() => setStatus({ kind: 'err', text: 'The PayPal checkout was cancelled.' })}
@@ -212,13 +246,14 @@ export default function DonateWidget({
             />
           </PayPalScriptProvider>
         ) : (
-          <p className="alert alert--err">Please enter an amount between ${MIN} and ${MAX.toLocaleString()}.</p>
+          <p className="alert alert--err">Enter a USD amount from $${MIN} to $${MAX.toLocaleString()}, with up to two decimal places.</p>
         )}
       </div>
 
+      {processing && <p className="paypal-loading" role="status">Confirming your payment with PayPal. Please keep this page open.</p>}
       <div className="donate-secure">
         <span><Lock size={13} /> Secured by PayPal</span>
-        <span><CreditCard size={13} /> Visa, Mastercard, Amex</span>
+        <span><CreditCard size={13} /> Card details handled by PayPal</span>
         <span><ShieldCheck size={13} /> We never see your card</span>
       </div>
 
@@ -227,9 +262,9 @@ export default function DonateWidget({
         <div className="btn-row">
           <a className="btn btn--outline btn--sm" href={SITE.whatsapp} target="_blank" rel="noopener noreferrer"><MessageCircle size={15} aria-hidden="true" /> WhatsApp</a>
           <a className="btn btn--outline btn--sm" href={`mailto:${SITE.email}?subject=${encodeURIComponent('I want to donate')}`}><Mail size={15} aria-hidden="true" /> Email</a>
-          <ShareButton />
         </div>
       </div>
+      <ShareButton cause={cause} value={value} />
     </div>
   );
 }

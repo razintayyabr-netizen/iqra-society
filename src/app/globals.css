@@ -396,3 +396,67 @@ ul { list-style: none; }
 .donate-help p { margin-bottom: 0.6rem; }
 .donate-help .btn-row { gap: 0.5rem; }
 @media (max-width: 959px) { .order-first-sm { order: -1; } }
+
+/* Donation experience */
+.donation-hero {
+  color: var(--white);
+  background: radial-gradient(ellipse at 12% 25%, rgba(217,184,74,.18), transparent 48%), linear-gradient(155deg,var(--emerald-950),var(--emerald-800));
+  position: relative; isolation: isolate; overflow: hidden;
+}
+.donation-hero::before { content: ''; position: absolute; inset: 0; background-image: var(--pattern); pointer-events: none; z-index: -1; opacity: .65; }
+.donation-hero__grid { display: grid; gap: clamp(1.5rem,4vw,4rem); padding-top: clamp(2rem,5vw,4.5rem); padding-bottom: clamp(2rem,5vw,4rem); align-items: center; }
+@media (min-width: 960px) { .donation-hero__grid { grid-template-columns: minmax(0,1fr) minmax(0, .92fr); } }
+.donation-hero__story { min-width: 0; }
+.donation-hero .eyebrow { color: var(--gold-400); }
+.donation-hero h1 { color: var(--white); margin-bottom: 1.1rem; font-size: clamp(3rem,7vw,5.6rem); line-height: 1.02; }
+.donation-hero h1 em { color: var(--gold-400); font-weight: 500; }
+.donation-hero__story .lead { color: rgba(255,255,255,.84); font-size: clamp(1.05rem,2vw,1.3rem); max-width: 32rem; }
+.donation-hero__quote { margin: 2rem 0; padding-left: 1rem; border-left: 2px solid var(--gold-400); }
+.donation-hero__quote .arabic { display: block; text-align: left; font-size: clamp(1.65rem,3vw,2.25rem); color: var(--gold-400); line-height: 1.6; }
+.donation-hero__quote p { color: rgba(255,255,255,.78); font-size: .94rem; }
+.donation-hero__quote small { display: block; color: rgba(255,255,255,.68); }
+.donation-hero__trust { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem; }
+.donation-hero__trust span { display: inline-flex; align-items: center; gap: .4rem; font-size: .82rem; border: 1px solid rgba(255,255,255,.21); border-radius: 99px; padding: .5rem .75rem; color: var(--white); }
+.donation-hero__trust svg { color: var(--gold-400); flex: none; }
+.donation-hero__checkout { min-width: 0; }
+.donate-box { scroll-margin-top: calc(var(--header-h) + 16px); }
+.donate-card__header { display: flex; gap: .8rem; align-items: center; padding-bottom: .85rem; }
+.donate-card__symbol { display:grid; place-items:center; width:48px; height:48px; border-radius: 15px; background: var(--emerald-100); color: var(--emerald-800); flex:none; }
+.donate-card__kicker { display:block; font-size:.72rem; font-weight:750; color: var(--emerald-700); text-transform: uppercase; letter-spacing:.07em; }
+.donate-box .donate-card__header h2,.donate-box .donate-card__header h3 { margin-bottom:0; font-size: clamp(1.4rem,3vw,1.9rem); }
+.donate-card__intro { margin-bottom: 1.1rem !important; }
+.donate-box .chip label { min-height: 48px; }
+.donate-box .chips--amounts label { font-size: 1.08rem; }
+.donate-box fieldset:disabled .chip label { opacity:.65; cursor:not-allowed; }
+.donate-box .donate-summary { padding: .85rem 1rem; border:1px solid #c9dfd0; background: var(--emerald-100); border-radius: 14px; align-items:center; }
+.donate-summary strong { white-space: nowrap; font-size:clamp(1.4rem,4vw,1.9rem); }
+.donate-methods { display:grid; gap:.5rem; margin: .9rem 0 .65rem; }
+.donate-methods__title { display:flex; align-items:center; gap:.45rem; font-size:.95rem; color:var(--emerald-800); }
+.donate-methods__logos { display:flex; gap:.35rem; flex-wrap:wrap; }
+.pay-logo { display:inline-flex; align-items:center; justify-content:center; min-height:28px; padding:.15rem .48rem; border:1px solid #dde3dd; border-radius:5px; background:#fff; font-size:.71rem; font-weight:800; letter-spacing:-.02em; }
+.pay-logo--paypal { color:#003087; font-style:italic; }
+.pay-logo--visa { color:#172b85; font-style:italic; }
+.pay-logo--mc { color:#202321; }
+.pay-logo--amex { color:#106eb5; }
+.donate-methods .small { color:var(--ink-muted); line-height:1.45; font-size:.81rem; }
+.donate-box .paypal-slot { min-height: 108px; }
+.donate-box .paypal-slot > .alert { min-height: 0; }
+.donate-box .donate-secure { font-size:.74rem; justify-content:flex-start; gap:.35rem .6rem; }
+.donate-share { margin-top:1rem; border-radius:12px; background:var(--ivory); border:1px solid var(--line); padding:.9rem; }
+.donate-share__heading { display:flex; align-items:center; gap:.5rem; color:var(--emerald-800); }
+.donate-share p { margin:.35rem 0 .7rem; font-size:.82rem; }
+.donate-share .btn-row { gap:.45rem; }
+.donate-share__fallback { display:block; margin-top:.5rem; overflow-wrap:anywhere; font-size:.77rem; }
+.donation-impact-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; }
+@media (min-width: 960px) { .donation-impact-grid { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+.donation-impact-card { display:flex; flex-direction:column; gap:.45rem; background:var(--white); border:1px solid var(--line); border-radius:var(--radius); padding:clamp(1rem,2vw,1.6rem); text-decoration:none; box-shadow:var(--shadow-sm); }
+.donation-impact-card:hover { border-color:var(--emerald-600); box-shadow:var(--shadow); }
+.donation-impact-card > svg { color:var(--emerald-700); margin-bottom:.4rem; }
+.donation-impact-card > strong { font-size:2rem; color:var(--emerald-800); font-family:var(--font-display); line-height:1.1; }
+.donation-impact-card > span { color:var(--ink-soft); font-size:.88rem; }
+.donation-impact-card .donation-impact-card__cta { margin-top:auto; color:var(--emerald-800); font-weight:700; padding-top:.55rem; }
+.donation-values { display:flex; flex-wrap:wrap; justify-content:center; gap:1rem 1.5rem; margin-top:2rem; font-size:.9rem; color:var(--ink-soft); }
+.donation-values span { display:inline-flex; align-items:center; gap:.4rem; }
+.donation-values svg { color:var(--emerald-700); flex:none; }
+@media (max-width: 959px) { .donation-hero__quote { margin: .9rem 0; } .donation-hero__trust { display:none; } .donation-hero__story .breadcrumbs { margin-bottom:.7rem; } .donation-hero h1 { font-size:clamp(2.5rem,8.5vw,4.1rem); margin-bottom:.7rem; } .donation-hero__quote .arabic { display:none; } }
+@media (max-width: 420px) { .donation-hero__grid { padding-left:.8rem; padding-right:.8rem; } .donate-box { padding:1.15rem; border-radius:20px; } .donate-box .chip label { font-size:.82rem; padding:.45rem; } .donate-box .btn--sm { padding:.65rem .8rem; } .donation-impact-grid { gap:.55rem; } .donation-impact-card { padding:.85rem; } }

@@ -1,9 +1,8 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
-import { BookOpen, GraduationCap, Heart, Shield, Star, Users } from 'lucide-react';
+import { BookOpen, GraduationCap, Heart, Shield, Star, Users, Lock, CheckCircle, CreditCard } from 'lucide-react';
 import DonateWidget from '@/components/DonateWidget';
 import ContactPanel from '@/components/ContactPanel';
-import PageHero from '@/components/PageHero';
 import Faq, { type QA } from '@/components/Faq';
 import { CAUSES, SITE, type CauseId } from '@/lib/site';
 
@@ -14,7 +13,7 @@ export const metadata: Metadata = {
   alternates: { canonical: '/donate' },
   openGraph: {
     title: 'Donate to Iqra Society',
-    description: 'Fund Quran education and help communities in need. Secure PayPal and card payments from any country.',
+    description: 'Fund Quran education and help communities in need. Donate with PayPal or eligible debit and credit cards.',
     url: '/donate',
   },
 };
@@ -31,15 +30,15 @@ const impact = [
 const faq: QA[] = [
   {
     q: 'How do I donate by card without a PayPal account?',
-    a: 'Choose a cause and amount, then press the "Debit or Credit Card" button under the PayPal button. PayPal processes the card for us, so you do not need a PayPal account and Iqra Society never sees your card number.',
+    a: 'Choose a cause and amount. If PayPal offers the Debit or Credit Card option in your country, use it to pay with an eligible Visa, Mastercard or other supported card. PayPal handles the card details, and guest checkout may be available without a PayPal account.',
   },
   {
     q: 'Where does my money go?',
-    a: "Your payment goes to Iqra Society's PayPal account, tagged with the cause you chose (Quran education, refugees in Bangladesh, communities in Myanmar, or where most needed). Our team then directs it to that work.",
+    a: "The PayPal checkout records the cause you chose with your donation. For questions about who administers funds, contact our team before giving.",
   },
   {
     q: 'Will I get a receipt?',
-    a: 'Yes. PayPal emails you a receipt as soon as the payment goes through. If you need a letter for a larger gift, email us with your PayPal reference.',
+    a: 'PayPal sends a payment receipt when your donation completes. Keep the reference number. Contact us if you need additional documentation.',
   },
   {
     q: 'Which currency is used?',
@@ -65,40 +64,50 @@ export default function DonatePage({ searchParams }: { searchParams: { cause?: s
 
   return (
     <>
-      <PageHero
-        eyebrow="Donate"
-        title="Change a child's life today."
-        lead="“Whoever teaches a verse of the Book of Allah, he will be rewarded for every time it is recited.” Give securely by PayPal or card, from anywhere in the world."
-        crumbs={[{ href: '/donate', label: 'Donate' }]}
-      />
-
-      <section className="section">
-        <div className="container split split--top">
-          <div>
-            <span className="eyebrow">Your impact</span>
-            <h2 className="mb-1">What your gift can do</h2>
-            <p className="mb-2">
-              Since 1784, the Rohingya people have been denied access to education. Your donation directly fights against over two centuries of oppression by placing the Quran and knowledge in the hands of those who need it most.
-            </p>
-            <div className="impact-list">
-              {impact.map(({ amt, text }) => (
-                <div className="impact-item" key={amt}>
-                  <strong>{amt}</strong>
-                  <span>{text}</span>
-                </div>
-              ))}
+      <section className="donation-hero">
+        <div className="container donation-hero__grid">
+          <div className="donation-hero__story">
+            <nav className="breadcrumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span aria-hidden="true">/</span><span>Donate</span></nav>
+            <span className="eyebrow">Give with purpose</span>
+            <h1>Give knowledge.<br />Give <em>hope.</em></h1>
+            <p className="lead">Help Iqra Society bring Quran education, learning materials and humanitarian support to children and communities in Myanmar and Bangladesh.</p>
+            <div className="donation-hero__quote">
+              <span className="arabic" lang="ar">اقْرَأْ بِاسْمِ رَبِّكَ الَّذِي خَلَقَ</span>
+              <p>“Read in the name of your Lord who created.” <small>Surah Al-‘Alaq 96:1</small></p>
             </div>
-
-            <h3 className="mt-3 mb-1">Why donate to Iqra Society?</h3>
-            <ul className="checks">
-              <li><Heart size={18} aria-hidden="true" /><span><strong>Deen first</strong>: we teach the Noble Quran alongside worldly education.</span></li>
-              <li><Users size={18} aria-hidden="true" /><span><strong>Community led</strong>: founded and operated by Rohingya people themselves.</span></li>
-              <li><Shield size={18} aria-hidden="true" /><span><strong>Direct</strong>: we have no overhead offices, so your gift reaches the ground.</span></li>
-              <li><BookOpen size={18} aria-hidden="true" /><span><strong>Transparent</strong>: regular updates in our <Link href="/newsroom">newsroom</Link> and on social media.</span></li>
-            </ul>
+            <div className="donation-hero__trust">
+              <span><Heart size={18} aria-hidden="true" /> Zakat &amp; Sadaqah</span>
+              <span><Lock size={18} aria-hidden="true" /> PayPal checkout</span>
+              <span><CreditCard size={18} aria-hidden="true" /> Eligible card payments</span>
+            </div>
           </div>
-          <div className="sticky order-first-sm">
-            <DonateWidget defaultCause={cause} defaultAmount={searchParams?.amount} title="Donate in a minute" />
+          <div className="donation-hero__checkout">
+            <DonateWidget defaultCause={cause} defaultAmount={searchParams?.amount} title="Make a donation" />
+          </div>
+        </div>
+      </section>
+
+      <section className="section section--tight">
+        <div className="container">
+          <div className="section-head center">
+            <span className="eyebrow">Your gift, their future</span>
+            <h2>Every gift has a purpose.</h2>
+            <p className="lead">Support learning materials, classroom needs, teachers and community aid. Choose any amount that works for you.</p>
+          </div>
+          <div className="donation-impact-grid">
+            {impact.map(({ icon: Icon, amt, text }) => (
+              <a href={`/donate?cause=${cause}&amount=${amt.slice(1)}#donate-form`} className="donation-impact-card" key={amt}>
+                <Icon size={23} aria-hidden="true" />
+                <strong>{amt}</strong><span>{text}</span>
+                <span className="donation-impact-card__cta">Choose {amt} <span aria-hidden="true">→</span></span>
+              </a>
+            ))}
+          </div>
+          <div className="donation-values">
+            <span><CheckCircle size={18} aria-hidden="true" /> Quran and education</span>
+            <span><CheckCircle size={18} aria-hidden="true" /> Community-led work</span>
+            <span><CheckCircle size={18} aria-hidden="true" /> Support for families</span>
+            <Link href="/newsroom">Explore our updates →</Link>
           </div>
         </div>
       </section>
@@ -108,13 +117,13 @@ export default function DonatePage({ searchParams }: { searchParams: { cause?: s
           <div className="section-head center">
             <span className="eyebrow">How payment works</span>
             <h2 id="how">From your card to a classroom.</h2>
-            <p className="lead">We use PayPal&apos;s secure checkout so you can pay by PayPal balance or any major debit or credit card.</p>
+            <p className="lead">PayPal handles checkout and offers payment methods based on the donor's location and eligibility.</p>
           </div>
           <ol className="steps">
             <li className="step"><h3>Choose</h3><p>Pick a cause and an amount on this page. You can type any amount from $1.</p></li>
-            <li className="step"><h3>Pay</h3><p>Press PayPal to log in, or &ldquo;Debit or Credit Card&rdquo; to pay as a guest. PayPal handles your card, not us.</p></li>
-            <li className="step"><h3>Receipt</h3><p>PayPal emails your receipt and shows a reference number on this page. Keep it in case you need to contact us.</p></li>
-            <li className="step"><h3>Delivered</h3><p>The money reaches Iqra Society&apos;s PayPal account with your chosen cause, and our team puts it to work.</p></li>
+            <li className="step"><h3>Pay</h3><p>Choose PayPal, or Debit or Credit Card when shown. PayPal handles the payment details.</p></li>
+            <li className="step"><h3>Receipt</h3><p>Once PayPal confirms the payment, keep the receipt and reference number for your records.</p></li>
+            <li className="step"><h3>Delivered</h3><p>Your chosen cause is recorded with your gift. Get in touch with our team if you have questions about how funds are administered.</p></li>
           </ol>
         </div>
       </section>

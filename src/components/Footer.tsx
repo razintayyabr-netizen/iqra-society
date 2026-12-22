@@ -39,6 +39,7 @@ export default function Footer() {
           <div className="footer__links">
             <Link href="/donate">Donate by PayPal or card</Link>
             <Link href="/donate/quran">Fund Quran education</Link>
+            <Link href="/ramadan">Ramadan: Iftar &amp; food support</Link>
             <Link href="/donate/bangladesh">Refugees in Bangladesh</Link>
             <Link href="/donate/myanmar">Communities in Myanmar</Link>
             <Link href="/donate-worldwide">Give from any country</Link>

@@ -16,7 +16,7 @@ export const SITE = {
 export const mailto = (subject: string) =>
   `mailto:${SITE.email}?subject=${encodeURIComponent(subject)}`;
 
-export type CauseId = 'general' | 'quran' | 'bangladesh' | 'myanmar';
+export type CauseId = 'general' | 'quran' | 'bangladesh' | 'myanmar' | 'ramadan';
 
 export function isDonationAmount(amount: string): boolean {
   return /^\d+(?:\.\d{1,2})?$/.test(amount) && Number(amount) >= 1 && Number(amount) <= 10000;
@@ -40,6 +40,12 @@ export const CAUSES: { id: CauseId; label: string; short: string; description: s
     label: 'Quran education',
     short: 'Quran',
     description: 'Quran classes, copies of the Mushaf, teacher support and learning spaces for children who need them.',
+  },
+  {
+    id: 'ramadan',
+    label: 'Ramadan: Iftar & food support',
+    short: 'Ramadan',
+    description: 'Support the upcoming Ramadan initiative, including Iftar and essential food assistance. Contact us first to confirm any restricted gift or institutional funding arrangement.',
   },
   {
     id: 'bangladesh',
@@ -143,6 +149,7 @@ export const NAV = [
   { href: '/about', label: 'Our Story' },
   { href: '/programs', label: 'Programs' },
   { href: '/quran-partnership', label: 'Quran Partnership' },
+  { href: '/ramadan', label: 'Ramadan' },
   { href: '/rohingya-refugees', label: 'Rohingya Refugees' },
   { href: '/newsroom', label: 'Newsroom' },
   { href: '/contact', label: 'Contact' },

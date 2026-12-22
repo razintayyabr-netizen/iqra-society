@@ -89,7 +89,7 @@ export default function DonatePage({ searchParams }: { searchParams: { cause?: s
             <nav className="breadcrumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span aria-hidden="true">/</span><span>Donate</span></nav>
             <span className="eyebrow">Give with purpose</span>
             <h1>Give knowledge.<br />Give <em>hope.</em></h1>
-            <p className="lead">Help Iqra Society bring Quran education, learning materials and humanitarian support to children and communities in Myanmar and Bangladesh.</p>
+            <p className="lead">Help Iqra Society bring Quran education, learning materials and humanitarian support to children and communities in Myanmar and Bangladesh. Explore our <Link href="/ramadan">Ramadan initiative</Link> for Iftar and food support.</p>
             <div className="donation-hero__quote">
               <span className="arabic" lang="ar">اقْرَأْ بِاسْمِ رَبِّكَ الَّذِي خَلَقَ</span>
               <p>“Read in the name of your Lord who created.” <small>Surah Al-‘Alaq 96:1</small></p>
@@ -118,11 +118,12 @@ export default function DonatePage({ searchParams }: { searchParams: { cause?: s
             <h2>Every gift has a purpose.</h2>
             <p className="lead">Support learning materials, classroom needs, teachers and community aid. Choose any amount that works for you.</p>
           </div>
+          {cause === "ramadan" && <div className="ramadan-donate-note"><h3>Ramadan giving</h3><p>Support our proposed Iftar and food assistance initiative. For specific restrictions, Zakat eligibility or institutional gifts, contact our team before giving. <Link href="/ramadan">Explore the Ramadan campaign →</Link></p></div>}
           <div className="donation-impact-grid">
             {impact.map(({ icon: Icon, amt, text }) => (
               <a href={donationPath(cause || "general", amt.slice(1))} className="donation-impact-card" key={amt}>
                 <Icon size={23} aria-hidden="true" />
-                <strong>{amt}</strong><span>{text}</span>
+                <strong>{amt}</strong><span>{cause === "ramadan" ? "Contribute towards planned Ramadan food and Iftar support" : text}</span>
                 <span className="donation-impact-card__cta">Choose {amt} <span aria-hidden="true">→</span></span>
               </a>
             ))}

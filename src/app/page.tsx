@@ -72,6 +72,10 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="ramadan-banner" aria-label="Ramadan giving">
+        <div className="container ramadan-banner__inner"><div><span>RAMADAN 1448 AH · 2027</span><h2>Make Ramadan a month of mercy.</h2><p>Explore our upcoming Iftar, food assistance and Quran education initiative.</p></div><Link href="/ramadan" className="btn btn--gold">Explore Ramadan <ArrowRight size={18} aria-hidden="true" /></Link></div>
+      </section>
+
       <section className="section--tight">
         <div className="container">
           <div className="stats" aria-label="Our reach">

@@ -87,7 +87,7 @@ export default function Home() {
               </ul>
               <div className="btn-row">
                 <Link href="/quran-partnership" className="btn btn--gold">Become a partner</Link>
-                <Link href="/donate?cause=quran" className="btn btn--ghost">Donate for Quran</Link>
+                <Link href="/donate/quran" className="btn btn--ghost">Donate for Quran</Link>
               </div>
             </article>
             <article className="cause cause--refugee">
@@ -100,7 +100,7 @@ export default function Home() {
                 <li><Check size={18} aria-hidden="true" /> Direct contact with our team for larger gifts</li>
               </ul>
               <div className="btn-row">
-                <Link href="/donate?cause=bangladesh" className="btn btn--gold">Donate for refugees</Link>
+                <Link href="/donate/bangladesh" className="btn btn--gold">Donate for refugees</Link>
                 <Link href="/rohingya-refugees" className="btn btn--ghost">See what is missing</Link>
               </div>
             </article>

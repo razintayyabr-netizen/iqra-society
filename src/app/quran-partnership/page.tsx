@@ -126,7 +126,7 @@ export default function QuranPartnershipPage() {
           name: 'Quran Partnership with Iqra Society',
           url: `${SITE.url}/quran-partnership`,
           about: { '@id': `${SITE.url}/#organization` },
-          potentialAction: { '@type': 'DonateAction', target: `${SITE.url}/donate?cause=quran`, recipient: { '@id': `${SITE.url}/#organization` } },
+          potentialAction: { '@type': 'DonateAction', target: `${SITE.url}/donate/quran`, recipient: { '@id': `${SITE.url}/#organization` } },
         }}
       />
     </>

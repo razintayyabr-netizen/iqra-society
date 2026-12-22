@@ -18,6 +18,16 @@ export const mailto = (subject: string) =>
 
 export type CauseId = 'general' | 'quran' | 'bangladesh' | 'myanmar';
 
+export function isDonationAmount(amount: string): boolean {
+  return /^\d+(?:\.\d{1,2})?$/.test(amount) && Number(amount) >= 1 && Number(amount) <= 10000;
+}
+
+/** A compact share URL; the destination always presents the donor with checkout first. */
+export function donationPath(cause: CauseId, amount?: string): string {
+  const base = `/donate/${cause}`;
+  return amount && isDonationAmount(amount) ? `${base}/${Number(amount)}` : base;
+}
+
 export const CAUSES: { id: CauseId; label: string; short: string; description: string }[] = [
   {
     id: 'general',

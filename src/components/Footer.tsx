@@ -38,9 +38,9 @@ export default function Footer() {
           <h4>Give</h4>
           <div className="footer__links">
             <Link href="/donate">Donate by PayPal or card</Link>
-            <Link href="/donate?cause=quran">Fund Quran education</Link>
-            <Link href="/donate?cause=bangladesh">Refugees in Bangladesh</Link>
-            <Link href="/donate?cause=myanmar">Communities in Myanmar</Link>
+            <Link href="/donate/quran">Fund Quran education</Link>
+            <Link href="/donate/bangladesh">Refugees in Bangladesh</Link>
+            <Link href="/donate/myanmar">Communities in Myanmar</Link>
             <Link href="/donate#how-it-works">How donations work</Link>
           </div>
         </div>

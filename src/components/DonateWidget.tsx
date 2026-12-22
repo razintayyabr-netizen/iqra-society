@@ -3,7 +3,7 @@
 import { useId, useMemo, useState } from 'react';
 import { PayPalButtons, PayPalScriptProvider, usePayPalScriptReducer } from '@paypal/react-paypal-js';
 import { CreditCard, Lock, MessageCircle, Mail, Share2, ShieldCheck, Heart, Check, Copy } from 'lucide-react';
-import { CAUSES, SITE, type CauseId } from '@/lib/site';
+import { CAUSES, SITE, donationPath, type CauseId } from '@/lib/site';
 
 const AMOUNTS = ['5', '10', '25', '50', '100', '250'];
 const MIN = 1;
@@ -30,7 +30,7 @@ function SdkStatus() {
 function ShareButton({ cause, value }: { cause: CauseId; value: string }) {
   const [copied, setCopied] = useState(false);
   const [copyFailed, setCopyFailed] = useState(false);
-  const url = `${SITE.url}/donate?cause=${encodeURIComponent(cause)}${value ? `&amount=${encodeURIComponent(value)}` : ''}#donate-form`;
+  const url = `${SITE.url}${donationPath(cause, value)}`;
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(url);
@@ -61,7 +61,7 @@ function ShareButton({ cause, value }: { cause: CauseId; value: string }) {
         <button type="button" className="btn btn--outline btn--sm" onClick={share}><Share2 size={15} aria-hidden="true" /> Share</button>
       </div>
       <span className="visually-hidden" role="status">{copied ? 'Donation link copied' : ''}</span>
-      <a className="donate-share__fallback" href={url} target="_blank" rel="noopener noreferrer">{copyFailed ? "Open or copy this link manually" : "Open donation link"}</a>
+      <a className="donate-share__fallback" href={url} target="_blank" rel="noopener noreferrer"><span>{copyFailed ? "Open or copy this link manually" : "Open donation link"}</span><small>{url.replace(/^https:\/\//, "")}</small></a>
     </div>
   );
 }

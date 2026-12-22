@@ -4,7 +4,7 @@ import { BookOpen, GraduationCap, Heart, Shield, Star, Users, Lock, CheckCircle,
 import DonateWidget from '@/components/DonateWidget';
 import ContactPanel from '@/components/ContactPanel';
 import Faq, { type QA } from '@/components/Faq';
-import { CAUSES, SITE, type CauseId } from '@/lib/site';
+import { CAUSES, SITE, donationPath, type CauseId } from '@/lib/site';
 
 export const metadata: Metadata = {
   title: 'Donate by PayPal or Card: Quran Education & Humanitarian Aid',
@@ -96,7 +96,7 @@ export default function DonatePage({ searchParams }: { searchParams: { cause?: s
           </div>
           <div className="donation-impact-grid">
             {impact.map(({ icon: Icon, amt, text }) => (
-              <a href={`/donate?cause=${cause}&amount=${amt.slice(1)}#donate-form`} className="donation-impact-card" key={amt}>
+              <a href={donationPath(cause || "general", amt.slice(1))} className="donation-impact-card" key={amt}>
                 <Icon size={23} aria-hidden="true" />
                 <strong>{amt}</strong><span>{text}</span>
                 <span className="donation-impact-card__cta">Choose {amt} <span aria-hidden="true">→</span></span>

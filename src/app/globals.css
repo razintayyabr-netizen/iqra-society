@@ -476,3 +476,7 @@ ul { list-style: none; }
 .post-card__meta { flex-wrap: wrap; }
 .article-region { border-left: 1px solid rgba(255,255,255,.35); padding-left: .65rem; }
 #regional-news, #community-stories { scroll-margin-top: calc(var(--header-h) + 1rem); }
+
+.donate-share__fallback { display: flex; flex-direction: column; gap: .2rem; margin-top: .7rem; padding: .7rem .8rem; border: 1px solid var(--line); border-radius: 10px; background: var(--white); text-decoration: none; }
+.donate-share__fallback:hover { border-color: var(--emerald-600); }
+.donate-share__fallback small { font-size: .76rem; color: var(--ink-muted); font-weight: 500; overflow-wrap: anywhere; }

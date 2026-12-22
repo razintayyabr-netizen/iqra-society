@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   title: 'Contact Iqra Society: Donate, Partner or Volunteer',
   description: `Contact Iqra Society about donations, Quran partnerships, help for refugees and communities in need, or volunteering. Email ${SITE.email}, phone/WhatsApp ${SITE.phoneDisplay}.`,
   alternates: { canonical: '/contact' },
-  openGraph: { title: 'Contact | Iqra Society', description: 'Reach out to donate, partner, or volunteer.', url: '/contact' },
+  openGraph: { images: [{ url: '/opengraph-image.jpg', width: 1200, height: 630, alt: 'Iqra Society official logo' }], title: 'Contact | Iqra Society', description: 'Reach out to donate, partner, or volunteer.', url: '/contact' },
 };
 
 export default function Contact() {

@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   description:
     "What Rohingya refugees are missing in the Cox's Bazar camps and inside Arakan State, Myanmar, using the latest UN figures, and how to donate or contact Iqra Society to help.",
   alternates: { canonical: '/rohingya-refugees' },
-  openGraph: {
+  openGraph: { images: [{ url: '/opengraph-image.jpg', width: 1200, height: 630, alt: 'Iqra Society official logo' }],
     title: 'What Rohingya refugees need now',
     description: "Education, food, income and safety are all in short supply for Rohingya in Bangladesh and Myanmar. See the facts and help.",
     url: '/rohingya-refugees',

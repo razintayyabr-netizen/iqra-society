@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   description:
     'Learn about the Rohingya educational crisis and how Iqra Society, founded by Rohingya, responds by teaching the Noble Quran and providing education in Bangladesh and Myanmar.',
   alternates: { canonical: '/about' },
-  openGraph: { title: 'Our Story | Iqra Society', description: 'Founded by Rohingya. Guiding with faith, educating for the future.', url: '/about' },
+  openGraph: { images: [{ url: '/opengraph-image.jpg', width: 1200, height: 630, alt: 'Iqra Society official logo' }], title: 'Our Story | Iqra Society', description: 'Founded by Rohingya. Guiding with faith, educating for the future.', url: '/about' },
 };
 
 export default function About() {

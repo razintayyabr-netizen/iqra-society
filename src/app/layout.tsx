@@ -61,7 +61,7 @@ export const metadata: Metadata = {
     follow: true,
     googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large', 'max-video-preview': -1 },
   },
-  openGraph: {
+  openGraph: { images: [{ url: '/opengraph-image.jpg', width: 1200, height: 630, alt: 'Iqra Society official logo' }],
     type: 'website',
     locale: 'en_US',
     siteName: 'Iqra Society',
@@ -70,6 +70,7 @@ export const metadata: Metadata = {
     description: SITE.description,
   },
   twitter: {
+    images: ['/opengraph-image.jpg'],
     card: 'summary_large_image',
     title: 'Iqra Society | Quran education and humanitarian aid in Myanmar & Bangladesh',
     description: SITE.description,

@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   title: 'Impact & Stories: The Difference Education Makes',
   description: 'See the impact of Iqra Society: stories from our classrooms and reports on education for children in need, available on request.',
   alternates: { canonical: '/impact' },
-  openGraph: { title: 'Impact & Stories | Iqra Society', description: 'Witness the difference education makes in the face of adversity.', url: '/impact' },
+  openGraph: { images: [{ url: '/opengraph-image.jpg', width: 1200, height: 630, alt: 'Iqra Society official logo' }], title: 'Impact & Stories | Iqra Society', description: 'Witness the difference education makes in the face of adversity.', url: '/impact' },
 };
 
 const reports = [

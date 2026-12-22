@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   title: 'Newsroom: Education, Humanitarian Stories & Asia | Iqra Society',
   description: 'Read Iqra Society updates, stories of faith, and sourced regional reports about education and displaced communities across Asia.',
   alternates: { canonical: '/newsroom' },
-  openGraph: { title: 'Newsroom | Iqra Society', description: 'Community stories and sourced regional education coverage.', url: '/newsroom' },
+  openGraph: { images: [{ url: '/opengraph-image.jpg', width: 1200, height: 630, alt: 'Iqra Society official logo' }], title: 'Newsroom | Iqra Society', description: 'Community stories and sourced regional education coverage.', url: '/newsroom' },
 };
 
 function NewsCard({ post }: { post: BlogPost }) {

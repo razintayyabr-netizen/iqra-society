@@ -17,7 +17,7 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
     title: post.title,
     description: post.excerpt,
     alternates: { canonical: `/newsroom/${post.slug}` },
-    openGraph: { type: 'article', title: post.title, description: post.excerpt, url: `/newsroom/${post.slug}`, publishedTime: new Date(post.date).toISOString() },
+    openGraph: { images: [{ url: '/opengraph-image.jpg', width: 1200, height: 630, alt: 'Iqra Society official logo' }], type: 'article', title: post.title, description: post.excerpt, url: `/newsroom/${post.slug}`, publishedTime: new Date(post.date).toISOString() },
   };
 }
 

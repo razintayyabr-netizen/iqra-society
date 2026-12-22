@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   description:
     "Iqra Society programs: Rohingya community schools, inter-community classes, teacher training and emergency education in Cox's Bazar, Yangon and Arakan State.",
   alternates: { canonical: '/programs' },
-  openGraph: { title: 'Programs | Iqra Society', description: 'Community schools, teacher training and emergency education for Rohingya children.', url: '/programs' },
+  openGraph: { images: [{ url: '/opengraph-image.jpg', width: 1200, height: 630, alt: 'Iqra Society official logo' }], title: 'Programs | Iqra Society', description: 'Community schools, teacher training and emergency education for Rohingya children.', url: '/programs' },
 };
 
 const programs = [

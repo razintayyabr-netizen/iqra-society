@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   description:
     'Donate to Iqra Society securely by PayPal or debit/credit card. Fund Quran education and humanitarian help for communities in need across Myanmar and Bangladesh, including Rohingya refugees. Zakat and Sadaqah welcome.',
   alternates: { canonical: '/donate' },
-  openGraph: {
+  openGraph: { images: [{ url: '/opengraph-image.jpg', width: 1200, height: 630, alt: 'Iqra Society official logo' }],
     title: 'Donate to Iqra Society',
     description: 'Fund Quran education and help communities in need. Donate with PayPal or eligible debit and credit cards.',
     url: '/donate',

@@ -480,3 +480,28 @@ ul { list-style: none; }
 .donate-share__fallback { display: flex; flex-direction: column; gap: .2rem; margin-top: .7rem; padding: .7rem .8rem; border: 1px solid var(--line); border-radius: 10px; background: var(--white); text-decoration: none; }
 .donate-share__fallback:hover { border-color: var(--emerald-600); }
 .donate-share__fallback small { font-size: .76rem; color: var(--ink-muted); font-weight: 500; overflow-wrap: anywhere; }
+
+/* Official Iqra Society brand assets: preserved calligraphy and wordmark. */
+.brand__lockup { display: inline-flex; align-items:center; gap:.5rem; padding:.3rem .45rem; border-radius:12px; background:#fbfcf7; flex:none; }
+.brand__mark { width:76px; height:auto; aspect-ratio:480/296; object-fit:contain; border-radius:5px; }
+.brand__wordmark { width:132px; height:auto; aspect-ratio:420/78; object-fit:contain; }
+.brand__lockup .brand__text { gap:.23rem; }
+.brand__lockup .brand__sub, .footer .brand__lockup .brand__sub, .mobile-menu__top .brand__lockup .brand__sub { color:#46524c; font-size:.53rem; font-weight:650; letter-spacing:.04em; white-space:nowrap; }
+.footer .brand__lockup { padding:.6rem; }
+.footer .brand__mark { width:82px; }
+.footer .brand__wordmark { width:145px; }
+@media (max-width: 600px) {
+  .header .brand__lockup { gap:.25rem; padding:.23rem; }
+  .header .brand__mark { width:53px; }
+  .header .brand__wordmark { width:105px; }
+  .header .brand__sub { display:none; }
+  .header__inner { gap:.5rem; }
+  .header__cta { gap:.35rem; flex:none; }
+  .header__cta .btn--sm { padding:.65rem .65rem; font-size:.83rem; }
+  .header__cta .btn--sm svg { display:none; }
+}
+@media (max-width: 360px) {
+  .header .container { padding-left:.65rem; padding-right:.65rem; }
+  .header .brand__mark { width:46px; }
+  .header .brand__wordmark { width:90px; }
+}

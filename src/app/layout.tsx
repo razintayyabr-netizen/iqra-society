@@ -85,7 +85,7 @@ const orgJsonLd = {
       '@id': `${SITE.url}/#organization`,
       name: 'Iqra Society',
       url: SITE.url,
-      logo: `${SITE.url}/icon.svg`,
+      logo: `${SITE.url}/brand/iqra-logo.webp`,
       description: SITE.description,
       email: SITE.email,
       telephone: SITE.phone,
